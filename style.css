@@ -59,6 +59,7 @@ header p {
 }
 
 /* 메뉴 버튼 */
+/* 메뉴 버튼 */
 .menu-container {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
