@@ -58,58 +58,207 @@ header p {
     margin: 15px 0;
 }
 
-/* 메뉴 버튼 */
-/* 메뉴 버튼 */
+
+/* =========================================
+   입체적으로 펼쳐진 빈티지 책 메뉴
+========================================= */
+
+/* 메뉴 배치 */
 .menu-container {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 750px;
+    max-width: 850px;
     margin: 0 auto;
-    gap: 30px;
+    gap: 55px 45px;
 }
 
+/* 책 버튼 전체 */
 .book-button {
-    min-height: 150px;
-    border: 2px solid #C39A62;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #F8EEDC, #E4CFAB);
-    color: #49362B;
-    cursor: pointer;
-    box-shadow: 4px 5px 10px rgba(48, 35, 30, 0.15);
-    transition: 0.3s;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 12px;
     position: relative;
+    width: 100%;
+    height: 220px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+    overflow: visible;
+
+    /* 책 전체에 원근감 */
+    perspective: 1000px;
+
+    transition: transform 0.35s ease;
 }
 
+/* 펼쳐진 양쪽 페이지 */
 .book-button::before {
     content: "";
     position: absolute;
-    left: 50%;
-    top: 12%;
+
+    left: 2%;
+    right: 2%;
+    top: 8%;
     bottom: 12%;
-    border-left: 1px solid rgba(140, 100, 55, 0.3);
+
+    border-radius: 10px 10px 18px 18px;
+
+    /* 페이지 곡면, 중앙 골짜기, 가장자리 빛 */
+    background:
+        /* 중앙 책등의 깊이 */
+        linear-gradient(
+            90deg,
+            transparent 46%,
+            rgba(120, 88, 56, 0.10) 48%,
+            rgba(115, 78, 48, 0.23) 49.5%,
+            rgba(255, 255, 255, 0.85) 50%,
+            rgba(115, 78, 48, 0.13) 50.8%,
+            transparent 54%
+        ),
+
+        /* 좌우 페이지의 휘어진 빛 */
+        radial-gradient(
+            ellipse at 18% 48%,
+            #FFFFFF 0%,
+            #FFFDF7 42%,
+            #F0E2CB 100%
+        ),
+
+        #FFFDF7;
+
+    box-shadow:
+        0 9px 0 #D5C2A6,
+        0 14px 24px rgba(48, 35, 30, 0.20),
+        inset 0 2px 5px rgba(255, 255, 255, 0.95),
+        inset 0 -5px 8px rgba(135, 97, 58, 0.10);
+
+    border: 1px solid #D1B894;
+
+    /* 좌우 페이지가 살짝 펼쳐진 형태 */
+    transform: rotateX(8deg) rotateZ(-1deg);
+
+    z-index: 0;
 }
 
+/* 책 중앙의 깊은 접힘과 페이지 테두리 */
+.book-button::after {
+    content: "";
+    position: absolute;
+
+    left: 50%;
+    top: 11%;
+    bottom: 16%;
+
+    width: 20px;
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+        90deg,
+        rgba(145, 104, 64, 0.03),
+        rgba(145, 104, 64, 0.15),
+        rgba(255, 255, 255, 0.85),
+        rgba(145, 104, 64, 0.22),
+        rgba(145, 104, 64, 0.03)
+    );
+
+    filter: blur(1px);
+
+    z-index: 1;
+}
+
+/* 왼쪽 페이지: 메뉴 이름 */
 .book-button span {
+    position: absolute;
+
+    left: 5%;
+    top: 45%;
+
+    width: 42%;
+    transform: translateY(-50%);
+
+    padding: 10px 8px;
+
     font-family: "Gowun Batang", serif;
     font-size: 25px;
     font-weight: bold;
+    line-height: 1.5;
+
+    color: #49362B;
+    text-align: center;
+
+    z-index: 2;
 }
 
+/* 오른쪽 페이지: 영문 제목 */
 .book-button small {
-    font-size: 11px;
-    letter-spacing: 2px;
+    position: absolute;
+
+    right: 5%;
+    top: 45%;
+
+    width: 42%;
+    transform: translateY(-50%);
+
+    padding: 10px 8px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    line-height: 1.6;
+
     color: #8A6948;
+    text-align: center;
+
+    z-index: 2;
 }
 
-.book-button:hover {
-    transform: translateY(-7px);
-    background: #FFF7E9;
-    box-shadow: 5px 8px 15px rgba(48, 35, 30, 0.2);
+/* 페이지의 아래쪽 곡선과 그림자 보강 */
+.book-button {
+    filter: drop-shadow(0px 2px 1px rgba(48, 35, 30, 0.04));
 }
+
+/* 마우스를 올리면 책이 살짝 올라가고 펼쳐지는 느낌 */
+.book-button:hover {
+    transform: translateY(-9px) scale(1.03);
+}
+
+.book-button:hover::before {
+    background:
+        linear-gradient(
+            90deg,
+            transparent 46%,
+            rgba(120, 88, 56, 0.12) 48%,
+            rgba(115, 78, 48, 0.22) 49.5%,
+            rgba(255, 255, 255, 0.9) 50%,
+            rgba(115, 78, 48, 0.13) 50.8%,
+            transparent 54%
+        ),
+        radial-gradient(
+            ellipse at 18% 48%,
+            #FFFFFF 0%,
+            #FFFDF7 42%,
+            #F5E9D7 100%
+        ),
+        #FFFDF7;
+
+    box-shadow:
+        0 12px 0 #D5C2A6,
+        0 19px 30px rgba(48, 35, 30, 0.23),
+        inset 0 2px 5px rgba(255, 255, 255, 1),
+        inset 0 -5px 8px rgba(135, 97, 58, 0.10);
+}
+
+/* 클릭 순간 */
+.book-button:active {
+    transform: translateY(3px) scale(0.99);
+}
+
+/* 키보드로 선택했을 때 */
+.book-button:focus-visible {
+    outline: 2px solid #A47B4E;
+    outline-offset: 6px;
+}
+
 
 /* 콘텐츠 화면 제목 */
 .screen h2 {
