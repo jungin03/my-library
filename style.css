@@ -104,6 +104,7 @@ footer {
 .book-button {
     position: relative;
     isolation: isolate;
+
     width: 100%;
     min-height: 210px;
     padding: 25px 20px;
@@ -115,16 +116,16 @@ footer {
     gap: 12px;
 
     color: #F4EBDD;
-    background:
-        linear-gradient(
-            90deg,
-            #30231E 0%,
-            #49362B 9%,
-            #76543C 12%,
-            #76543C 88%,
-            #49362B 92%,
-            #30231E 100%
-        );
+
+    background: linear-gradient(
+        90deg,
+        #30231E 0%,
+        #49362B 9%,
+        #76543C 12%,
+        #76543C 88%,
+        #49362B 92%,
+        #30231E 100%
+    );
 
     border: 2px solid #30231E;
     border-radius: 5px 12px 12px 5px;
@@ -134,7 +135,10 @@ footer {
         9px 13px 20px rgba(48, 35, 30, 0.25);
 
     cursor: pointer;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 /* 책 페이지 두께 */
@@ -205,9 +209,10 @@ footer {
     letter-spacing: 1.5px;
 }
 
-/* 책 버튼에 마우스를 올렸을 때 */
+/* 마우스를 올렸을 때 */
 .book-button:hover {
     transform: translateY(-7px) rotate(-1deg);
+
     box-shadow:
         5px 10px 0 #C39A62,
         12px 19px 25px rgba(48, 35, 30, 0.3);
@@ -216,6 +221,7 @@ footer {
 /* 클릭했을 때 */
 .book-button:active {
     transform: translateY(2px);
+
     box-shadow:
         3px 4px 0 #C39A62,
         5px 7px 12px rgba(48, 35, 30, 0.2);
@@ -242,6 +248,7 @@ footer {
 
     border: none;
     border-radius: 5px;
+
     cursor: pointer;
 }
 
@@ -263,6 +270,7 @@ footer {
 
 .book-card {
     padding: 20px;
+
     background-color: #F4EBDD;
     border: 1px solid #D8C4A5;
     border-radius: 8px;
@@ -270,6 +278,7 @@ footer {
 
 .book-cover {
     height: 220px;
+
     display: flex;
     justify-content: center;
     align-items: center;
@@ -303,9 +312,11 @@ footer {
 
 .recommend-card {
     padding: 25px;
+
     background-color: #F4EBDD;
     border: 1px solid #D8C4A5;
     border-radius: 8px;
+
     text-align: center;
 }
 
@@ -394,154 +405,5 @@ footer {
     .book-grid,
     .recommend-grid {
         grid-template-columns: 1fr;
-    }
-}
-
-
-
-/* =================================
-   10. 메인 화면 - 이미지와 버튼 크기 연동
-================================= */
-
-/* 메인 화면에서는 기존 헤더와 푸터 숨기기 */
-body:has(#home.active) header,
-body:has(#home.active) footer {
-    display: none;
-}
-
-/* 배경 이미지 영역 */
-#home.screen {
-    display: none;
-    position: relative;
-
-    width: 100%;
-    max-width: 1536px;
-    aspect-ratio: 3 / 2;
-    min-height: 0;
-
-    margin: 0 auto;
-    padding: 0;
-    overflow: hidden;
-
-    background-image: url("images/homepage.png");
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    background-position: center;
-}
-
-#home.screen.active {
-    display: block;
-}
-
-/* 이미지에 들어 있는 제목과 안내 문구 숨기기 */
-#home .welcome {
-    display: none;
-}
-
-/* 이미지와 정확히 같은 크기의 버튼 배치 영역 */
-#home .menu-container {
-    position: absolute;
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 100%;
-
-    margin: 0;
-    padding: 0;
-
-    display: block;
-}
-
-/* 투명 버튼 공통 설정 */
-#home .book-button {
-    position: absolute;
-
-    display: block;
-    margin: 0;
-    padding: 0;
-
-    min-width: 0;
-    min-height: 0;
-
-    background: transparent;
-    border: none;
-    border-radius: 3%;
-
-    box-shadow: none;
-    cursor: pointer;
-
-    transform: none;
-    transition: background-color 0.2s ease;
-}
-
-/* 기존 HTML 글자와 장식 제거 */
-#home .book-button span,
-#home .book-button small,
-#home .book-button::before,
-#home .book-button::after {
-    display: none;
-}
-
-/* ---------------------------------
-   각 책의 실제 위치에 버튼 배치
-   좌표와 크기는 배경 이미지 기준 %
---------------------------------- */
-
-/* 왼쪽 위 - 책방 */
-#home .book-button:nth-child(1) {
-    left: 11.5%;
-    top: 36.0%;
-    width: 38.0%;
-    height: 26.0%;
-}
-
-/* 오른쪽 위 - 독서 일지 */
-#home .book-button:nth-child(2) {
-    left: 51.0%;
-    top: 36.0%;
-    width: 38.0%;
-    height: 26.0%;
-}
-
-/* 왼쪽 아래 - 버킷리스트 */
-#home .book-button:nth-child(3) {
-    left: 9.5%;
-    top: 62.0%;
-    width: 40.0%;
-    height: 27.0%;
-}
-
-/* 오른쪽 아래 - 도서 추천 */
-#home .book-button:nth-child(4) {
-    left: 51.0%;
-    top: 62.0%;
-    width: 38.0%;
-    height: 27.0%;
-}
-
-/* 마우스를 올렸을 때 책 영역 강조 */
-#home .book-button:hover {
-    background-color: rgba(255, 255, 255, 0.12);
-    box-shadow: none;
-    transform: none;
-}
-
-/* 키보드 선택 표시 */
-#home .book-button:focus-visible {
-    outline: 3px solid #C39A62;
-    outline-offset: -5px;
-}
-
-/* 모바일에서도 이미지 비율 유지 */
-@media (max-width: 600px) {
-    #home.screen {
-        width: 100%;
-        aspect-ratio: 3 / 2;
-    }
-
-    #home .menu-container {
-        width: 100%;
-        height: 100%;
     }
 }
