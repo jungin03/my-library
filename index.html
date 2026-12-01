@@ -10,7 +10,7 @@
 
 <body>
 
-    <!-- 첫 화면 -->
+    <!-- 첫 화면 상단 -->
     <header>
         <h1>나의 책방 기록</h1>
         <p>책과 문장, 그리고 나의 작은 기록들</p>
@@ -18,15 +18,17 @@
 
     <main>
 
-        <!-- 메뉴 화면 -->
+        <!-- 메인 메뉴 화면 -->
         <section id="home" class="screen active">
+
             <div class="welcome">
                 <p class="english">WELCOME TO MY BOOKSHOP</p>
-                <h2>어떤 책방을 둘러볼까요?</h2>
-                <p>원하는 책방을 선택해 주세요.</p>
+                <h2>책방에 오신 걸 환영합니다.</h2>
+                <p>원하는 항목을 선택해 주세요.</p>
             </div>
 
             <div class="menu-container">
+
                 <button class="book-button" onclick="showScreen('bookshelf')">
                     <span>책방</span>
                     <small>MY BOOKSHELF</small>
@@ -46,12 +48,14 @@
                     <span>도서 추천</span>
                     <small>RECOMMENDED BOOKS</small>
                 </button>
+
             </div>
         </section>
 
 
         <!-- 책방 화면 -->
         <section id="bookshelf" class="screen">
+
             <button class="back-button" onclick="showScreen('home')">
                 ← 처음으로
             </button>
@@ -60,6 +64,7 @@
             <p>내가 읽은 책들을 모아두는 공간</p>
 
             <div class="book-grid">
+
                 <article class="book-card">
                     <div class="book-cover">BOOK 01</div>
                     <h3>책 제목</h3>
@@ -83,114 +88,120 @@
                     <p class="rating">★★★★★</p>
                     <p>나만의 독서 기록을 남겨 보세요.</p>
                 </article>
+
             </div>
         </section>
 
 
         <!-- 독서 일지 화면 -->
         <section id="journal" class="screen">
+
             <button class="back-button" onclick="showScreen('home')">
                 ← 처음으로
             </button>
 
             <h2>독서 일지</h2>
             <p>책을 읽으며 기억하고 싶은 문장과 감상을 기록하는 공간</p>
+
         </section>
 
 
         <!-- 버킷리스트 화면 -->
         <section id="wishlist" class="screen">
+
             <button class="back-button" onclick="showScreen('home')">
                 ← 처음으로
             </button>
 
             <h2>독서 버킷리스트</h2>
             <p>앞으로 읽고 싶은 책들을 정리하는 공간</p>
+
         </section>
 
 
-        
-<!-- 도서 추천 화면 -->
-<section id="recommend" class="screen">
-    <button class="back-button" onclick="showScreen('home')">
-        ← 처음으로
-    </button>
+        <!-- 도서 추천 화면 -->
+        <section id="recommend" class="screen">
 
-    <h2>도서 추천</h2>
-    <p>다양한 분야의 책들을 만나보세요.</p>
+            <button class="back-button" onclick="showScreen('home')">
+                ← 처음으로
+            </button>
 
-    <div class="recommend-grid">
+            <h2>도서 추천</h2>
+            <p>다양한 분야의 책들을 만나보세요.</p>
 
-        <!-- 문학 -->
-        <article class="recommend-card">
-            <h3>문학</h3>
-            <img src="images/namiya.jpg" alt="나미야 잡화점의 기적 표지">
-            <h4>나미야 잡화점의 기적</h4>
-            <p class="book-author">히가시노 게이고</p>
-            <p>
-                편지를 통해 사람들의 고민과 인생을
-                따뜻하게 풀어내는 감동적인 소설.
-            </p>
-            <a href="https://www.yes24.com/product/goods/116586056"
-               target="_blank" rel="noopener noreferrer">
-                도서 구매하기
-            </a>
-        </article>
+            <div class="recommend-grid">
 
-        <!-- 과학 & 기술 -->
-        <article class="recommend-card">
-            <h3>과학 &amp; 기술</h3>
-            <img src="images/selfish-gene.jpg" alt="이기적 유전자 표지">
-            <h4>이기적 유전자</h4>
-            <p class="book-author">리처드 도킨스</p>
-            <p>
-                유전자 관점에서 생명체의 진화와
-                행동을 설명하는 과학 교양서.
-            </p>
-            <a href="https://www.yes24.com/product/goods/195804435"
-               target="_blank" rel="noopener noreferrer">
-                도서 구매하기
-            </a>
-        </article>
+                <!-- 문학 -->
+                <article class="recommend-card">
+                    <h3>문학</h3>
+                    <img src="images/namiya.jpg" alt="나미야 잡화점의 기적 표지">
+                    <h4>나미야 잡화점의 기적</h4>
+                    <p class="book-author">히가시노 게이고</p>
+                    <p>
+                        편지를 통해 사람들의 고민과 인생을
+                        따뜻하게 풀어내는 감동적인 소설.
+                    </p>
+                    <a href="https://www.yes24.com/product/goods/116586056"
+                       target="_blank" rel="noopener noreferrer">
+                        도서 구매하기
+                    </a>
+                </article>
 
-        <!-- 사회 & 경제 -->
-        <article class="recommend-card">
-            <h3>사회 &amp; 경제</h3>
-            <img src="images/nudge.jpg" alt="넛지 표지">
-            <h4>넛지</h4>
-            <p class="book-author">리처드 탈러 · 캐스 선스타인</p>
-            <p>
-                선택 환경이 인간의 판단과 행동에
-                미치는 영향을 설명하는 행동경제학 도서.
-            </p>
-            <a href="https://www.yes24.com/product/goods/110157236"
-               target="_blank" rel="noopener noreferrer">
-                도서 구매하기
-            </a>
-        </article>
+                <!-- 과학 & 기술 -->
+                <article class="recommend-card">
+                    <h3>과학 &amp; 기술</h3>
+                    <img src="images/selfish-gene.jpg" alt="이기적 유전자 표지">
+                    <h4>이기적 유전자</h4>
+                    <p class="book-author">리처드 도킨스</p>
+                    <p>
+                        유전자 관점에서 생명체의 진화와
+                        행동을 설명하는 과학 교양서.
+                    </p>
+                    <a href="https://www.yes24.com/product/goods/195804435"
+                       target="_blank" rel="noopener noreferrer">
+                        도서 구매하기
+                    </a>
+                </article>
 
-        <!-- 역사 -->
-        <article class="recommend-card">
-            <h3>역사</h3>
-            <img src="images/guns-germs-steel.jpg" alt="총 균 쇠 표지">
-            <h4>총, 균, 쇠</h4>
-            <p class="book-author">재레드 다이아몬드</p>
-            <p>
-                환경과 지리적 조건을 통해
-                인류 문명의 발전 과정을 살펴보는 책.
-            </p>
-            <a href="https://www.yes24.com/product/goods/118755085"
-               target="_blank" rel="noopener noreferrer">
-                도서 구매하기
-            </a>
-        </article>
+                <!-- 사회 & 경제 -->
+                <article class="recommend-card">
+                    <h3>사회 &amp; 경제</h3>
+                    <img src="images/nudge.jpg" alt="넛지 표지">
+                    <h4>넛지</h4>
+                    <p class="book-author">리처드 탈러 · 캐스 선스타인</p>
+                    <p>
+                        선택 환경이 인간의 판단과 행동에
+                        미치는 영향을 설명하는 행동경제학 도서.
+                    </p>
+                    <a href="https://www.yes24.com/product/goods/110157236"
+                       target="_blank" rel="noopener noreferrer">
+                        도서 구매하기
+                    </a>
+                </article>
 
-    </div>
-</section>
+                <!-- 역사 -->
+                <article class="recommend-card">
+                    <h3>역사</h3>
+                    <img src="images/guns-germs-steel.jpg" alt="총 균 쇠 표지">
+                    <h4>총, 균, 쇠</h4>
+                    <p class="book-author">재레드 다이아몬드</p>
+                    <p>
+                        환경과 지리적 조건을 통해
+                        인류 문명의 발전 과정을 살펴보는 책.
+                    </p>
+                    <a href="https://www.yes24.com/product/goods/118755085"
+                       target="_blank" rel="noopener noreferrer">
+                        도서 구매하기
+                    </a>
+                </article>
 
+            </div>
+        </section>
 
     </main>
 
+
+    <!-- 하단 -->
     <footer>
         <p>My Bookshop | 책과 함께하는 기록</p>
     </footer>
