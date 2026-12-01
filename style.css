@@ -396,3 +396,106 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* =================================
+   메인 화면 - homepage.png 배경 사용
+================================= */
+
+/* 이미지에 상단 제목과 하단 문구가 포함되어 있으므로 숨기기 */
+body:has(#home.active) header,
+body:has(#home.active) footer {
+    display: none;
+}
+
+/* 메인 화면 전체에 이미지 표시 */
+#home.screen {
+    display: none;
+    position: relative;
+
+    width: 100%;
+    max-width: 1536px;
+    aspect-ratio: 3 / 2;
+    min-height: 0;
+
+    margin: 0 auto;
+    padding: 0;
+    overflow: hidden;
+
+    background-image: url("images/homepage.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#home.screen.active {
+    display: block;
+}
+
+/* 이미지에 이미 제목과 안내 문구가 있으므로 숨기기 */
+#home .welcome {
+    display: none;
+}
+
+/* 이미지 속 책 4권 위에 버튼 배치 */
+#home .menu-container {
+    position: absolute;
+
+    top: 35%;
+    left: 10%;
+    width: 80%;
+    height: 55%;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+
+    gap: 4% 5%;
+    margin: 0;
+    padding: 0;
+}
+
+/* 버튼은 투명하게 만들어 이미지가 그대로 보이도록 설정 */
+#home .book-button {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 15px;
+    box-shadow: none;
+
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+/* 기존 HTML 글자와 책 장식 숨기기 */
+#home .book-button span,
+#home .book-button small,
+#home .book-button::before,
+#home .book-button::after {
+    display: none;
+}
+
+/* 마우스를 올리면 해당 책 영역만 살짝 강조 */
+#home .book-button:hover {
+    background: rgba(255, 255, 255, 0.10);
+    transform: scale(1.02);
+    box-shadow: none;
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+    #home.screen {
+        width: 100%;
+        aspect-ratio: 3 / 2;
+    }
+
+    #home .menu-container {
+        top: 35%;
+        left: 10%;
+        width: 80%;
+        height: 55%;
+    }
+}
