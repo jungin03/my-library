@@ -63,6 +63,166 @@ header p {
    입체적으로 펼쳐진 빈티지 책 메뉴
 ========================================= */
 
+
+/* ==================================
+   고급 빈티지 오픈북 메뉴 디자인
+================================== */
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 850px;
+    margin: 0 auto;
+    gap: 48px 40px;
+}
+
+/* 책 전체 */
+.book-button {
+    position: relative;
+    width: 100%;
+    height: 205px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    overflow: visible;
+    isolation: isolate;
+    transition: transform 0.3s ease;
+}
+
+/* 책 표지와 펼쳐진 종이 */
+.book-button::before {
+    content: "";
+    position: absolute;
+    inset: 8px 3px 15px;
+
+    border: 1px solid #A98A65;
+    border-radius: 9px 9px 13px 13px;
+
+    background:
+        /* 중앙 접힘 부분의 자연스러운 음영 */
+        linear-gradient(
+            90deg,
+            transparent 47%,
+            rgba(103, 75, 49, 0.12) 49%,
+            rgba(103, 75, 49, 0.20) 50%,
+            rgba(255, 255, 255, 0.75) 51%,
+            transparent 53%
+        ),
+
+        /* 페이지 바깥쪽의 곡면 음영 */
+        radial-gradient(
+            ellipse at 5% 50%,
+            #E6D7C0 0%,
+            #FFFDF7 24%,
+            #F9F1E5 75%,
+            #E8D9C3 100%
+        );
+
+    box-shadow:
+        0 3px 0 #D8C5A9,
+        0 6px 0 #BDA384,
+        0 13px 20px rgba(48, 35, 30, 0.18),
+        inset 0 0 0 3px rgba(255, 255, 255, 0.45);
+
+    transform: perspective(700px) rotateX(5deg);
+    z-index: -1;
+}
+
+/* 중앙 책등 */
+.book-button::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    bottom: 20px;
+    left: 50%;
+    width: 10px;
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+        to right,
+        rgba(112, 78, 47, 0.02),
+        rgba(112, 78, 47, 0.20),
+        rgba(255, 255, 255, 0.8),
+        rgba(112, 78, 47, 0.15),
+        rgba(112, 78, 47, 0.02)
+    );
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* 한글 메뉴명: 왼쪽 페이지 */
+.book-button span {
+    position: absolute;
+    left: 3%;
+    top: 46%;
+    transform: translateY(-50%);
+
+    width: 44%;
+    padding: 0 5px;
+
+    font-family: "Gowun Batang", serif;
+    font-size: clamp(16px, 2.5vw, 25px);
+    font-weight: bold;
+    color: #49362B;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
+    text-align: center;
+    line-height: 1.3;
+
+    z-index: 2;
+}
+
+/* 영어 부제: 오른쪽 페이지 */
+.book-button small {
+    position: absolute;
+    right: 3%;
+    top: 46%;
+    transform: translateY(-50%);
+
+    width: 44%;
+    padding: 0 4px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(9px, 1.5vw, 14px);
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    color: #896C4C;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
+    text-align: center;
+
+    z-index: 2;
+}
+
+/* 마우스를 올렸을 때 */
+.book-button:hover {
+    transform: translateY(-6px);
+}
+
+.book-button:hover::before {
+    box-shadow:
+        0 3px 0 #D8C5A9,
+        0 6px 0 #BDA384,
+        0 18px 25px rgba(48, 35, 30, 0.24),
+        inset 0 0 0 3px rgba(255, 255, 255, 0.65);
+}
+
+/* 클릭했을 때 */
+.book-button:active {
+    transform: translateY(2px);
+}
+
+/* 키보드 접근성 */
+.book-button:focus-visible {
+    outline: 2px solid #A47B4E;
+    outline-offset: 8px;
+}
 /* 메뉴 배치 */
 .menu-container {
     display: grid;
@@ -411,3 +571,44 @@ footer {
 .recommend-card a:hover {
     color: #30231E;
 }
+
+/* 모바일 화면 */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 27px;
+    }
+
+    .menu-container,
+    .book-grid,
+    .recommend-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-container {
+        gap: 30px;
+        width: 100%;
+    }
+
+    .book-button {
+        height: 175px;
+    }
+
+    .book-button span {
+        font-size: clamp(15px, 4.5vw, 21px);
+    }
+
+    .book-button small {
+        font-size: clamp(9px, 2.7vw, 12px);
+        letter-spacing: 0.4px;
+    }
+
+    .screen {
+        padding: 45px 6%;
+    }
+
+    .welcome h2 {
+        font-size: 24px;
+    }
+}
+white-space: nowrap;
+font-size: clamp(9px, 1.5vw, 14px);
