@@ -5,185 +5,163 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>나의 책방 기록</title>
-
-    <!-- CSS 디자인 파일 연결 -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- 홈페이지 상단 -->
+    <!-- 첫 화면 -->
     <header>
         <h1>나의 책방 기록</h1>
         <p>책과 문장, 그리고 나의 작은 기록들</p>
     </header>
 
-    <!-- 메인 소개 영역 -->
-    <section id="home">
-        <h2>Welcome to My Bookshop</h2>
-        <p>책 속에서 발견한 나만의 이야기를 기록하는 공간</p>
-    </section>
+    <main>
 
-    <!-- 메뉴 영역 -->
-    <nav>
-        <a href="#bookshelf">책방</a>
-        <a href="#journal">독서 일지</a>
-        <a href="#wishlist">버킷리스트</a>
-        <a href="#recommend">도서 추천</a>
-    </nav>
-
-    <!-- 책방 -->
-<section id="bookshelf" class="content-section">
-    <div class="section-heading">
-        <p class="section-subtitle">MY BOOK COLLECTION</p>
-        <h2>책방</h2>
-        <p>읽었던 책과 그 책이 남긴 흔적을 기록하는 공간</p>
-    </div>
-
-    <div class="book-grid">
-
-        <!-- 책 1 -->
-        <article class="book-card">
-            <img src="https://placehold.co/300x420?text=Book+1"
-                 alt="책 표지 임시 이미지">
-            <div class="book-info">
-                <h3>책 제목 1</h3>
-                <p class="book-author">작가 이름</p>
-                <p class="book-rating">★★★★★</p>
-                <p class="book-review">
-                    이 책을 읽고 느낀 점을 간단하게 기록합니다.
-                </p>
+        <!-- 메뉴 화면 -->
+        <section id="home" class="screen active">
+            <div class="welcome">
+                <p class="english">WELCOME TO MY BOOKSHOP</p>
+                <h2>어떤 책방을 둘러볼까요?</h2>
+                <p>원하는 책방을 선택해 주세요.</p>
             </div>
-        </article>
 
-        <!-- 책 2 -->
-        <article class="book-card">
-            <img src="https://placehold.co/300x420?text=Book+2"
-                 alt="책 표지 임시 이미지">
-            <div class="book-info">
-                <h3>책 제목 2</h3>
-                <p class="book-author">작가 이름</p>
-                <p class="book-rating">★★★★☆</p>
-                <p class="book-review">
-                    기억에 남는 내용과 나의 감상을 기록합니다.
-                </p>
+            <div class="menu-container">
+                <button class="book-button" onclick="showScreen('bookshelf')">
+                    <span>책방</span>
+                    <small>MY BOOKSHELF</small>
+                </button>
+
+                <button class="book-button" onclick="showScreen('journal')">
+                    <span>독서 일지</span>
+                    <small>READING JOURNAL</small>
+                </button>
+
+                <button class="book-button" onclick="showScreen('wishlist')">
+                    <span>버킷리스트</span>
+                    <small>BOOK WISHLIST</small>
+                </button>
+
+                <button class="book-button" onclick="showScreen('recommend')">
+                    <span>도서 추천</span>
+                    <small>RECOMMENDED BOOKS</small>
+                </button>
             </div>
-        </article>
+        </section>
 
-        <!-- 책 3 -->
-        <article class="book-card">
-            <img src="https://placehold.co/300x420?text=Book+3"
-                 alt="책 표지 임시 이미지">
-            <div class="book-info">
-                <h3>책 제목 3</h3>
-                <p class="book-author">작가 이름</p>
-                <p class="book-rating">★★★★★</p>
-                <p class="book-review">
-                    책을 읽고 얻은 생각을 기록합니다.
-                </p>
+
+        <!-- 책방 화면 -->
+        <section id="bookshelf" class="screen">
+            <button class="back-button" onclick="showScreen('home')">
+                ← 처음으로
+            </button>
+
+            <h2>나의 책방</h2>
+            <p>내가 읽은 책들을 모아두는 공간</p>
+
+            <div class="book-grid">
+                <article class="book-card">
+                    <div class="book-cover">BOOK 01</div>
+                    <h3>책 제목</h3>
+                    <p>작가 이름</p>
+                    <p class="rating">★★★★★</p>
+                    <p>책을 읽고 느낀 점을 기록해 보세요.</p>
+                </article>
+
+                <article class="book-card">
+                    <div class="book-cover">BOOK 02</div>
+                    <h3>책 제목</h3>
+                    <p>작가 이름</p>
+                    <p class="rating">★★★★☆</p>
+                    <p>기억에 남는 감상을 기록해 보세요.</p>
+                </article>
+
+                <article class="book-card">
+                    <div class="book-cover">BOOK 03</div>
+                    <h3>책 제목</h3>
+                    <p>작가 이름</p>
+                    <p class="rating">★★★★★</p>
+                    <p>나만의 독서 기록을 남겨 보세요.</p>
+                </article>
             </div>
-        </article>
+        </section>
 
-    </div>
-</section>
 
-    <!-- 독서 일지 -->
-    <section id="journal">
-        <h2>Reading Journal</h2>
-        <p>책을 읽으며 기억하고 싶은 문장과 감상을 기록하는 공간</p>
-    </section>
+        <!-- 독서 일지 화면 -->
+        <section id="journal" class="screen">
+            <button class="back-button" onclick="showScreen('home')">
+                ← 처음으로
+            </button>
 
-    <!-- 버킷리스트 -->
-    <section id="wishlist">
-        <h2>Book Wishlist</h2>
-        <p>앞으로 읽고 싶은 책들을 정리하는 공간</p>
-    </section>
+            <h2>독서 일지</h2>
+            <p>책을 읽으며 기억하고 싶은 문장과 감상을 기록하는 공간</p>
+        </section>
 
-    <!-- 도서 추천 -->
-<section id="recommend" class="content-section">
-    <div class="section-heading">
-        <p class="section-subtitle">BOOK RECOMMENDATIONS</p>
-        <h2>도서 추천</h2>
-        <p>다양한 분야의 책들을 만나보세요.</p>
-    </div>
 
-    <div class="recommend-category">
+        <!-- 버킷리스트 화면 -->
+        <section id="wishlist" class="screen">
+            <button class="back-button" onclick="showScreen('home')">
+                ← 처음으로
+            </button>
 
-        <!-- 문학 -->
-        <div class="recommend-group">
-            <h3>문학</h3>
-            <article class="recommend-card">
-                <img src="https://placehold.co/200x280?text=Literature"
-                     alt="문학 추천 도서 표지">
-                <div>
-                    <h4>문학 추천 도서</h4>
-                    <p>문학 분야의 추천 도서 소개입니다.</p>
-                    <a href="https://www.yes24.com"
-                       target="_blank" rel="noopener noreferrer">
-                        도서 구매하기
-                    </a>
-                </div>
-            </article>
-        </div>
+            <h2>독서 버킷리스트</h2>
+            <p>앞으로 읽고 싶은 책들을 정리하는 공간</p>
+        </section>
 
-        <!-- 과학 & 기술 -->
-        <div class="recommend-group">
-            <h3>과학 &amp; 기술</h3>
-            <article class="recommend-card">
-                <img src="https://placehold.co/200x280?text=Science"
-                     alt="과학 기술 추천 도서 표지">
-                <div>
-                    <h4>과학 추천 도서</h4>
-                    <p>과학과 기술 분야의 추천 도서 소개입니다.</p>
-                    <a href="https://www.yes24.com"
-                       target="_blank" rel="noopener noreferrer">
-                        도서 구매하기
-                    </a>
-                </div>
-            </article>
-        </div>
 
-        <!-- 사회 & 경제 -->
-        <div class="recommend-group">
-            <h3>사회 &amp; 경제</h3>
-            <article class="recommend-card">
-                <img src="https://placehold.co/200x280?text=Economy"
-                     alt="사회 경제 추천 도서 표지">
-                <div>
-                    <h4>사회 경제 추천 도서</h4>
-                    <p>사회와 경제 분야의 추천 도서 소개입니다.</p>
-                    <a href="https://www.yes24.com"
-                       target="_blank" rel="noopener noreferrer">
-                        도서 구매하기
-                    </a>
-                </div>
-            </article>
-        </div>
+        <!-- 도서 추천 화면 -->
+        <section id="recommend" class="screen">
+            <button class="back-button" onclick="showScreen('home')">
+                ← 처음으로
+            </button>
 
-        <!-- 역사 -->
-        <div class="recommend-group">
-            <h3>역사</h3>
-            <article class="recommend-card">
-                <img src="https://placehold.co/200x280?text=History"
-                     alt="역사 추천 도서 표지">
-                <div>
-                    <h4>역사 추천 도서</h4>
-                    <p>역사 분야의 추천 도서 소개입니다.</p>
-                    <a href="https://www.yes24.com"
-                       target="_blank" rel="noopener noreferrer">
-                        도서 구매하기
-                    </a>
-                </div>
-            </article>
-        </div>
+            <h2>도서 추천</h2>
+            <p>다양한 분야의 책들을 만나보세요.</p>
 
-    </div>
-</section>
+            <div class="recommend-grid">
+                <article class="recommend-card">
+                    <h3>문학</h3>
+                    <p>문학 분야의 추천 도서를 소개합니다.</p>
+                </article>
 
-    <!-- 홈페이지 하단 -->
+                <article class="recommend-card">
+                    <h3>과학 &amp; 기술</h3>
+                    <p>과학과 기술 분야의 추천 도서를 소개합니다.</p>
+                </article>
+
+                <article class="recommend-card">
+                    <h3>사회 &amp; 경제</h3>
+                    <p>사회와 경제 분야의 추천 도서를 소개합니다.</p>
+                </article>
+
+                <article class="recommend-card">
+                    <h3>역사</h3>
+                    <p>역사 분야의 추천 도서를 소개합니다.</p>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
     <footer>
         <p>My Bookshop | 책과 함께하는 기록</p>
     </footer>
+
+
+    <!-- 화면 전환 기능 -->
+    <script>
+        function showScreen(screenId) {
+            const screens = document.querySelectorAll(".screen");
+
+            screens.forEach(function(screen) {
+                screen.classList.remove("active");
+            });
+
+            document.getElementById(screenId).classList.add("active");
+
+            window.scrollTo(0, 0);
+        }
+    </script>
 
 </body>
 </html>
