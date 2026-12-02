@@ -193,11 +193,16 @@
                 <div id="calendarDays" class="calendar-days"></div>
             </div>
 
-           <!-- 선택된 날짜 독서 일지 작성 폼 -->
+            <!-- 선택된 날짜 독서 일지 작성/수정 폼 -->
             <form id="journalForm" class="entry-form">
                 <div class="selected-date-banner">
-                    <span>선택된 날짜</span>
-                    <strong id="selectedDateLabel">2026-12-02</strong>
+                    <span id="journalFormModeLabel">선택된 날짜</span>
+                    <strong id="selectedDateLabel">2026년 12월 2일</strong>
+                </div>
+
+                <div id="editDateRow" class="edit-date-row" style="display: none;">
+                    <label for="journal-edit-date">일지 날짜 변경</label>
+                    <input id="journal-edit-date" type="date">
                 </div>
 
                 <div>
@@ -232,7 +237,10 @@
                     <textarea id="journal-note" placeholder="책 내용을 읽고 든 생각, 느낌이나 배운 점을 자유롭게 적어보세요." required></textarea>
                 </div>
 
-                <button type="submit" class="primary-action-btn">이 날짜에 독서 일지 저장</button>
+                <div class="form-button-group">
+                    <button type="submit" id="journalSubmitBtn" class="primary-action-btn">이 날짜에 독서 일지 저장</button>
+                    <button type="button" id="cancelEditBtn" class="secondary-action-btn" style="display: none;">수정 취소</button>
+                </div>
             </form>
 
             <!-- 선택된 날짜의 기록 목록 -->
@@ -521,7 +529,7 @@
         });
 
        /* =================================
-           달력형 독서 일지 저장 및 렌더링
+           달력형 독서 일지 저장/수정 및 렌더링
         ================================= */
         const JOURNAL_KEY = "myBookshopJournal";
         const DEFAULT_JOURNAL_EMOJI = "📖";
@@ -543,9 +551,70 @@
         let currentYear = todayDate.getFullYear();
         let currentMonth = todayDate.getMonth();
         let selectedDateKey = todayKey;
+        let editingEntryId = null;
 
         function saveJournal() {
             localStorage.setItem(JOURNAL_KEY, JSON.stringify(journalEntries));
+        }
+
+        function resetJournalForm() {
+            editingEntryId = null;
+            const form = document.getElementById("journalForm");
+            const modeLabel = document.getElementById("journalFormModeLabel");
+            const editDateRow = document.getElementById("editDateRow");
+            const submitBtn = document.getElementById("journalSubmitBtn");
+            const cancelBtn = document.getElementById("cancelEditBtn");
+
+            form.reset();
+            document.getElementById("journal-emoji").value = DEFAULT_JOURNAL_EMOJI;
+            document.getElementById("journal-edit-date").value = selectedDateKey;
+
+            if (modeLabel) modeLabel.textContent = "선택된 날짜";
+            if (editDateRow) editDateRow.style.display = "none";
+            if (submitBtn) submitBtn.textContent = "이 날짜에 독서 일지 저장";
+            if (cancelBtn) cancelBtn.style.display = "none";
+
+            updateSelectedDateUI();
+        }
+
+        function startEditJournal(id) {
+            const target = journalEntries.find(function(item) {
+                return item.id === id;
+            });
+            if (!target) return;
+
+            editingEntryId = target.id;
+            const entryDateKey = target.dateKey || selectedDateKey;
+
+            const parts = entryDateKey.split("-");
+            if (parts.length === 3) {
+                currentYear = Number(parts[0]);
+                currentMonth = Number(parts[1]) - 1;
+            }
+            selectedDateKey = entryDateKey;
+
+            document.getElementById("journal-edit-date").value = entryDateKey;
+            document.getElementById("journal-emoji").value = target.emoji || DEFAULT_JOURNAL_EMOJI;
+            document.getElementById("journal-title").value = target.title || "";
+            document.getElementById("journal-quote").value = target.quote || "";
+            document.getElementById("journal-summary").value = target.summary || "";
+            document.getElementById("journal-note").value = target.note || "";
+
+            const modeLabel = document.getElementById("journalFormModeLabel");
+            const editDateRow = document.getElementById("editDateRow");
+            const submitBtn = document.getElementById("journalSubmitBtn");
+            const cancelBtn = document.getElementById("cancelEditBtn");
+
+            if (modeLabel) modeLabel.textContent = "수정 중인 일지 날짜";
+            if (editDateRow) editDateRow.style.display = "block";
+            if (submitBtn) submitBtn.textContent = "수정 내용 저장";
+            if (cancelBtn) cancelBtn.style.display = "inline-block";
+
+            updateSelectedDateUI();
+            renderCalendar();
+            renderJournal();
+
+            document.getElementById("journalForm").scrollIntoView({ behavior: "smooth", block: "start" });
         }
 
         function updateSelectedDateUI() {
@@ -612,6 +681,9 @@
             daysContainer.querySelectorAll(".calendar-day[data-date]").forEach(function(btn) {
                 btn.addEventListener("click", function() {
                     selectedDateKey = btn.dataset.date;
+                    if (editingEntryId !== null) {
+                        resetJournalForm();
+                    }
                     updateSelectedDateUI();
                     renderCalendar();
                     renderJournal();
@@ -632,8 +704,9 @@
 
             listEl.innerHTML = filtered.map(function(entry) {
                 const emoji = entry.emoji || DEFAULT_JOURNAL_EMOJI;
+                const isEditingThis = entry.id === editingEntryId;
                 return `
-                    <article class="entry-card">
+                    <article class="entry-card ${isEditingThis ? "editing" : ""}">
                         <div class="entry-card-body">
                             <h3 class="entry-card-title">${escapeHtml(emoji)} ${escapeHtml(entry.title)}</h3>
                             <div class="entry-card-meta">${escapeHtml(formatKoreanDate(entry.dateKey))}</div>
@@ -652,6 +725,7 @@
                             ` : ""}
                         </div>
                         <div class="entry-actions">
+                            <button type="button" class="edit-btn" onclick="startEditJournal(${entry.id})">수정</button>
                             <button type="button" class="delete-btn" onclick="deleteJournal(${entry.id})">삭제</button>
                         </div>
                     </article>
@@ -663,10 +737,19 @@
             journalEntries = journalEntries.filter(function(item) {
                 return item.id !== id;
             });
+            if (editingEntryId === id) {
+                resetJournalForm();
+            }
             saveJournal();
             renderCalendar();
             renderJournal();
         }
+
+        document.getElementById("cancelEditBtn").addEventListener("click", function() {
+            resetJournalForm();
+            renderCalendar();
+            renderJournal();
+        });
 
         document.getElementById("prevMonthBtn").addEventListener("click", function() {
             currentMonth -= 1;
@@ -691,7 +774,11 @@
             currentYear = now.getFullYear();
             currentMonth = now.getMonth();
             selectedDateKey = toDateKey(now);
-            updateSelectedDateUI();
+            if (editingEntryId !== null) {
+                resetJournalForm();
+            } else {
+                updateSelectedDateUI();
+            }
             renderCalendar();
             renderJournal();
         });
@@ -699,22 +786,56 @@
         document.getElementById("journalForm").addEventListener("submit", function(e) {
             e.preventDefault();
 
+            const emojiVal = document.getElementById("journal-emoji").value || DEFAULT_JOURNAL_EMOJI;
+            const titleVal = document.getElementById("journal-title").value.trim();
+            const quoteVal = document.getElementById("journal-quote").value.trim();
+            const summaryVal = document.getElementById("journal-summary").value.trim();
+            const noteVal = document.getElementById("journal-note").value.trim();
+
+            if (editingEntryId !== null) {
+                const pickedDate = document.getElementById("journal-edit-date").value || selectedDateKey;
+                journalEntries = journalEntries.map(function(item) {
+                    if (item.id !== editingEntryId) return item;
+                    return Object.assign({}, item, {
+                        dateKey: pickedDate,
+                        emoji: emojiVal,
+                        title: titleVal,
+                        quote: quoteVal,
+                        summary: summaryVal,
+                        note: noteVal,
+                        date: formatKoreanDate(pickedDate)
+                    });
+                });
+
+                selectedDateKey = pickedDate;
+                const parts = pickedDate.split("-");
+                if (parts.length === 3) {
+                    currentYear = Number(parts[0]);
+                    currentMonth = Number(parts[1]) - 1;
+                }
+
+                saveJournal();
+                resetJournalForm();
+                renderCalendar();
+                renderJournal();
+                return;
+            }
+
             journalEntries.unshift({
                 id: Date.now(),
                 dateKey: selectedDateKey,
-                emoji: document.getElementById("journal-emoji").value || DEFAULT_JOURNAL_EMOJI,
-                title: document.getElementById("journal-title").value.trim(),
-                quote: document.getElementById("journal-quote").value.trim(),
-                summary: document.getElementById("journal-summary").value.trim(),
-                note: document.getElementById("journal-note").value.trim(),
+                emoji: emojiVal,
+                title: titleVal,
+                quote: quoteVal,
+                summary: summaryVal,
+                note: noteVal,
                 date: formatKoreanDate(selectedDateKey)
             });
 
             saveJournal();
             renderCalendar();
             renderJournal();
-            e.target.reset();
-            document.getElementById("journal-emoji").value = DEFAULT_JOURNAL_EMOJI;
+            resetJournalForm();
         });
 
         /* 버킷리스트 저장, 렌더링 및 책방 카드 이동 */
