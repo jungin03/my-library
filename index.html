@@ -193,11 +193,23 @@
                 <div id="calendarDays" class="calendar-days"></div>
             </div>
 
-            <!-- 선택된 날짜 독서 일지 작성 폼 -->
+           <!-- 선택된 날짜 독서 일지 작성 폼 -->
             <form id="journalForm" class="entry-form">
                 <div class="selected-date-banner">
                     <span>선택된 날짜</span>
                     <strong id="selectedDateLabel">2026-12-02</strong>
+                </div>
+
+                <div>
+                    <label for="journal-emoji">달력 이모지</label>
+                    <select id="journal-emoji">
+                        <option value="📖" selected>📖 책 (기본)</option>
+                        <option value="💛">💛 마음</option>
+                        <option value="⭐">⭐ 별</option>
+                        <option value="☕">☕ 찻잔</option>
+                        <option value="🌱">🌱 새싹</option>
+                        <option value="✨">✨ 빛</option>
+                    </select>
                 </div>
 
                 <div>
@@ -512,6 +524,7 @@
            달력형 독서 일지 저장 및 렌더링
         ================================= */
         const JOURNAL_KEY = "myBookshopJournal";
+        const DEFAULT_JOURNAL_EMOJI = "📖";
         let journalEntries = JSON.parse(localStorage.getItem(JOURNAL_KEY) || "[]");
 
         const todayDate = new Date();
@@ -521,6 +534,7 @@
             const d = entry.id ? new Date(entry.id) : new Date();
             return Object.assign({}, entry, {
                 dateKey: entry.dateKey || (isNaN(d.getTime()) ? todayKey : toDateKey(d)),
+                emoji: entry.emoji || DEFAULT_JOURNAL_EMOJI,
                 summary: entry.summary || "",
                 note: entry.note || ""
             });
@@ -547,9 +561,12 @@
 
             monthTitle.textContent = `${currentYear}년 ${currentMonth + 1}월`;
 
-            const countByDate = {};
+            const entriesByDate = {};
             journalEntries.forEach(function(entry) {
-                countByDate[entry.dateKey] = (countByDate[entry.dateKey] || 0) + 1;
+                if (!entriesByDate[entry.dateKey]) {
+                    entriesByDate[entry.dateKey] = [];
+                }
+                entriesByDate[entry.dateKey].push(entry);
             });
 
             const firstDayOfWeek = new Date(currentYear, currentMonth, 1).getDay();
@@ -565,7 +582,8 @@
                 const dateObj = new Date(currentYear, currentMonth, day);
                 const dateKey = toDateKey(dateObj);
                 const dayOfWeek = dateObj.getDay();
-                const entryCount = countByDate[dateKey] || 0;
+                const dayEntries = entriesByDate[dateKey] || [];
+                const entryCount = dayEntries.length;
 
                 const classes = ["calendar-day"];
                 if (dayOfWeek === 0) classes.push("sun");
@@ -574,15 +592,16 @@
                 if (dateKey === selectedDateKey) classes.push("selected");
                 if (entryCount > 0) classes.push("has-entry");
 
-                const firstBookTitle = entryCount > 0
-                    ? journalEntries.find(function(e) { return e.dateKey === dateKey; }).title
-                    : "";
+                const leadEmoji = entryCount > 0
+                    ? (dayEntries[0].emoji || DEFAULT_JOURNAL_EMOJI)
+                    : DEFAULT_JOURNAL_EMOJI;
+                const firstBookTitle = entryCount > 0 ? dayEntries[0].title : "";
 
                 html += `
                     <button type="button" class="${classes.join(" ")}" data-date="${dateKey}">
                         <span class="day-number">${day}</span>
                         ${entryCount > 0
-                            ? `<span class="day-badge" title="${escapeHtml(firstBookTitle)}">📖 ${entryCount}</span>`
+                            ? `<span class="day-badge" title="${escapeHtml(firstBookTitle)}">${escapeHtml(leadEmoji)} ${entryCount}</span>`
                             : '<span class="day-badge-placeholder"></span>'}
                     </button>
                 `;
@@ -612,10 +631,11 @@
             }
 
             listEl.innerHTML = filtered.map(function(entry) {
+                const emoji = entry.emoji || DEFAULT_JOURNAL_EMOJI;
                 return `
                     <article class="entry-card">
                         <div class="entry-card-body">
-                            <h3 class="entry-card-title">📖 ${escapeHtml(entry.title)}</h3>
+                            <h3 class="entry-card-title">${escapeHtml(emoji)} ${escapeHtml(entry.title)}</h3>
                             <div class="entry-card-meta">${escapeHtml(formatKoreanDate(entry.dateKey))}</div>
                             ${entry.quote ? `<blockquote class="entry-quote">"${escapeHtml(entry.quote)}"</blockquote>` : ""}
                             ${entry.summary ? `
@@ -682,6 +702,7 @@
             journalEntries.unshift({
                 id: Date.now(),
                 dateKey: selectedDateKey,
+                emoji: document.getElementById("journal-emoji").value || DEFAULT_JOURNAL_EMOJI,
                 title: document.getElementById("journal-title").value.trim(),
                 quote: document.getElementById("journal-quote").value.trim(),
                 summary: document.getElementById("journal-summary").value.trim(),
@@ -693,6 +714,7 @@
             renderCalendar();
             renderJournal();
             e.target.reset();
+            document.getElementById("journal-emoji").value = DEFAULT_JOURNAL_EMOJI;
         });
 
         /* 버킷리스트 저장, 렌더링 및 책방 카드 이동 */
