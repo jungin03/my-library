@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 책방 기록</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- 첫 화면 상단 -->
+    <header>
+        <h1>나의 책방 기록</h1>
+        <p>책과 문장, 그리고 나의 작은 기록들</p>
+    </header>
+
+    <main>
+
+        <!-- 메인 메뉴 화면 -->
+        <section id="home" class="screen active">
+
+            <div class="welcome">
+                <p class="english">WELCOME TO MY BOOKSHOP</p>
+                <h2>책방에 오신걸 환영합니다.</h2>
+                <p>원하는 항목을 선택해 주세요.</p>
+            </div>
+
+            <div class="menu-container">
+
+                <button class="book-button" onclick="showScreen('bookshelf')">
+                    <span>책방</span>
+                    <small>MY BOOKSHELF</small>
+                </button>
+
+                <button class="book-button" onclick="showScreen('journal')">
+                    <span>독서 일지</span>
+                    <small>READING JOURNAL</small>
+                </button>
+
+                <button class="book-button" onclick="showScreen('wishlist')">
+                    <span>버킷리스트</span>
+                    <small>BOOK WISHLIST</small>
+                </button>
+
+                <button class="book-button" onclick="showScreen('recommend')">
+                    <span>도서 추천</span>
+                    <small>RECOMMENDED BOOKS</small>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- 책방 화면 -->
+        <section id="bookshelf" class="screen">
+
+            <button class="back-button" onclick="showScreen('home')">
+                ← 처음으로
+            </button>
+
+            <h2>나의 책방</h2>
+            <p>내가 읽은 책들을 모아두는 공간</p>
+
+            <div class="book-grid">
+
+                <!-- 책 기록 1 -->
+                <article class="book-card" data-book-card="1">
+
+                    <label class="cover-upload">
+                        <img class="cover-preview" alt="책 표지 미리보기">
+                        <span class="cover-placeholder">
+                            <span class="cover-icon">＋</span>
+                            <span>책 표지 추가하기</span>
+                        </span>
+                        <input class="cover-input" type="file" accept="image/*">
+                    </label>
+
+                    <input class="book-title-input" type="text"
+                           placeholder="책 제목을 입력하세요">
+
+                    <input class="book-author-input" type="text"
+                           placeholder="작가 이름을 입력하세요">
+
+                    <div class="star-rating" aria-label="별점 선택">
+                        <button type="button" data-rating="1">★</button>
+                        <button type="button" data-rating="2">★</button>
+                        <button type="button" data-rating="3">★</button>
+                        <button type="button" data-rating="4">★</button>
+                        <button type="button" data-rating="5">★</button>
+                    </div>
+
+                    <textarea class="book-review-input"
+                              placeholder="책을 읽고 느낀 점을 기록해 보세요."></textarea>
+
+                </article>
+
+                <!-- 책 기록 2 -->
+                <article class="book-card" data-book-card="2">
+
+                    <label class="cover-upload">
+                        <img class="cover-preview" alt="책 표지 미리보기">
+                        <span class="cover-placeholder">
+                            <span class="cover-icon">＋</span>
+                            <span>책 표지 추가하기</span>
+                        </span>
+                        <input class="cover-input" type="file" accept="image/*">
+                    </label>
+
+                    <input class="book-title-input" type="text"
+                           placeholder="책 제목을 입력하세요">
+
+                    <input class="book-author-input" type="text"
+                           placeholder="작가 이름을 입력하세요">
+
+                    <div class="star-rating" aria-label="별점 선택">
+                        <button type="button" data-rating="1">★</button>
+                        <button type="button" data-rating="2">★</button>
+                        <button type="button" data-rating="3">★</button>
+                        <button type="button" data-rating="4">★</button>
+                        <button type="button" data-rating="5">★</button>
+                    </div>
+
+                    <textarea class="book-review-input"
+                              placeholder="책을 읽고 느낀 점을 기록해 보세요."></textarea>
+
+                </article>
+
+                <!-- 책 기록 3 -->
+                <article class="book-card" data-book-card="3">
+
+                    <label class="cover-upload">
+                        <img class="cover-preview" alt="책 표지 미리보기">
+                        <span class="cover-placeholder">
+                            <span class="cover-icon">＋</span>
+                            <span>책 표지 추가하기</span>
+                        </span>
+                        <input class="cover-input" type="file" accept="image/*">
+                    </label>
+
+                    <input class="book-title-input" type="text"
+                           placeholder="책 제목을 입력하세요">
+
+                    <input class="book-author-input" type="text"
+                           placeholder="작가 이름을 입력하세요">
+
+                    <div class="star-rating" aria-label="별점 선택">
+                        <button type="button" data-rating="1">★</button>
+                        <button type="button" data-rating="2">★</button>
+                        <button type="button" data-rating="3">★</button>
+                        <button type="button" data-rating="4">★</button>
+                        <button type="button" data-rating="5">★</button>
+                    </div>
+
+                    <textarea class="book-review-input"
+                              placeholder="책을 읽고 느낀 점을 기록해 보세요."></textarea>
+
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 독서 일지 화면 (달력형) -->
+        <section id="journal" class="screen">
+
+            <button class="back-button" onclick="showScreen('home')">
+                ← 처음으로
+            </button>
+
+            <h2>독서 일지</h2>
+            <p>날짜를 선택해 기억하고 싶은 문장과 감상을 기록해 보세요.</p>
+
+            <!-- 달력 컨테이너 -->
+            <div class="calendar-wrapper">
+                <div class="calendar-header">
+                    <button type="button" class="cal-nav-btn" id="prevMonthBtn" aria-label="이전 달">◀</button>
+                    <h3 id="calendarMonthTitle">2026년 12월</h3>
+                    <div class="cal-right-controls">
+                        <button type="button" class="cal-today-btn" id="todayBtn">오늘</button>
+                        <button type="button" class="cal-nav-btn" id="nextMonthBtn" aria-label="다음 달">▶</button>
+                    </div>
+                </div>
+
+                <div class="calendar-weekdays">
+                    <span class="sun">일</span>
+                    <span>월</span>
+                    <span>화</span>
+                    <span>수</span>
+                    <span>목</span>
+                    <span>금</span>
+                    <span class="sat">토</span>
+                </div>
+
+                <div id="calendarDays" class="calendar-days"></div>
+            </div>
+
+            <!-- 선택된 날짜 독서 일지 작성 폼 -->
+            <form id="journalForm" class="entry-form">
+                <div class="selected-date-banner">
+                    <span>선택된 날짜</span>
+                    <strong id="selectedDateLabel">2026-12-02</strong>
+                </div>
+
+                <div>
+                    <label for="journal-title">책 제목</label>
+                    <input id="journal-title" type="text" placeholder="예: 나미야 잡화점의 기적" required>
+                </div>
+
+                <div>
+                    <label for="journal-quote">기억에 남는 문장 (선택)</label>
+                    <input id="journal-quote" type="text" placeholder="인상 깊었던 구절을 적어보세요">
+                </div>
+
+                <div>
+                    <label for="journal-note">감상 기록</label>
+                    <textarea id="journal-note" placeholder="이 날 읽은 부분에 대한 생각이나 감상을 남겨보세요." required></textarea>
+                </div>
+
+                <button type="submit" class="primary-action-btn">이 날짜에 독서 일지 저장</button>
+            </form>
+
+            <!-- 선택된 날짜의 기록 목록 -->
+            <div class="selected-journal-header">
+                <h3 id="selectedListTitle">2026년 12월 2일의 기록</h3>
+            </div>
+            <div id="journalList" class="entry-list"></div>
+
+        </section>
+
+        <!-- 버킷리스트 화면 -->
+        <section id="wishlist" class="screen">
+
+            <button class="back-button" onclick="showScreen('home')">
+                ← 처음으로
+            </button>
+
+            <h2>독서 버킷리스트</h2>
+            <p>앞으로 읽고 싶은 책들을 정리하는 공간</p>
+
+            <form id="wishlistForm" class="entry-form">
+                <div>
+                    <label for="wish-title">책 제목</label>
+                    <input id="wish-title" type="text" placeholder="읽고 싶은 책 제목" required>
+                </div>
+
+                <div>
+                    <label for="wish-author">작가</label>
+                    <input id="wish-author" type="text" placeholder="작가 이름" required>
+                </div>
+
+                <div>
+                    <label for="wish-memo">메모 / 읽고 싶은 이유 (선택)</label>
+                    <input id="wish-memo" type="text" placeholder="예: 관심 분야, 추천받은 책">
+                </div>
+
+                <button type="submit" class="primary-action-btn">버킷리스트 추가</button>
+            </form>
+
+            <div id="wishlistList" class="entry-list"></div>
+
+        </section>
+
+        <!-- 도서 추천 화면 -->
+        <section id="recommend" class="screen">
+
+            <button class="back-button" onclick="showScreen('home')">
+                ← 처음으로
+            </button>
+
+            <h2>도서 추천</h2>
+            <p>다양한 분야의 책들을 만나보세요.</p>
+
+            <div class="recommend-grid">
+
+                <!-- 문학 -->
+                <article class="recommend-card">
+                    <h3>문학</h3>
+                    <img src="images/namiya.jpg" alt="나미야 잡화점의 기적 표지">
+                    <h4>나미야 잡화점의 기적</h4>
+                    <p class="book-author">히가시노 게이고</p>
+                    <p>
+                        편지를 통해 사람들의 고민과 인생을
+                        따뜻하게 풀어내는 감동적인 소설.
+                    </p>
+                    <a href="https://www.yes24.com/product/goods/116586056"
+                       target="_blank" rel="noopener noreferrer">
+                        도서 구매하기
+                    </a>
+                </article>
+
+                <!-- 과학 & 기술 -->
+                <article class="recommend-card">
+                    <h3>과학 &amp; 기술</h3>
+                    <img src="images/selfish-gene.jpg" alt="이기적 유전자 표지">
+                    <h4>이기적 유전자</h4>
+                    <p class="book-author">리처드 도킨스</p>
+                    <p>
+                        유전자 관점에서 생명체의 진화와
+                        행동을 설명하는 과학 교양서.
+                    </p>
+                    <a href="https://www.yes24.com/product/goods/195804435"
+                       target="_blank" rel="noopener noreferrer">
+                        도서 구매하기
+                    </a>
+                </article>
+
+                <!-- 사회 & 경제 -->
+                <article class="recommend-card">
+                    <h3>사회 &amp; 경제</h3>
+                    <img src="images/nudge.jpg" alt="넛지 표지">
+                    <h4>넛지</h4>
+                    <p class="book-author">리처드 탈러 · 캐스 선스타인</p>
+                    <p>
+                        선택 환경이 인간의 판단과 행동에
+                        미치는 영향을 설명하는 행동경제학 도서.
+                    </p>
+                    <a href="https://www.yes24.com/product/goods/110157236"
+                       target="_blank" rel="noopener noreferrer">
+                        도서 구매하기
+                    </a>
+                </article>
+
+                <!-- 역사 -->
+                <article class="recommend-card">
+                    <h3>역사</h3>
+                    <img src="images/guns-germs-steel.jpg" alt="총 균 쇠 표지">
+                    <h4>총, 균, 쇠</h4>
+                    <p class="book-author">재레드 다이아몬드</p>
+                    <p>
+                        환경과 지리적 조건을 통해
+                        인류 문명의 발전 과정을 살펴보는 책.
+                    </p>
+                    <a href="https://www.yes24.com/product/goods/118755085"
+                       target="_blank" rel="noopener noreferrer">
+                        도서 구매하기
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 하단 -->
+    <footer>
+        <p>My Bookshop | 책과 함께하는 기록</p>
+    </footer>
+
+    <!-- 자바스크립트 기능 -->
+    <script>
+        /* 화면 전환 기능 */
+        function showScreen(screenId) {
+            const screens = document.querySelectorAll(".screen");
+
+            screens.forEach(function(screen) {
+                screen.classList.remove("active");
+            });
+
+            document.getElementById(screenId).classList.add("active");
+            window.scrollTo(0, 0);
+        }
+
+        /* XSS 방지용 텍스트 이스케이프 헬퍼 */
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        /* 날짜 포맷 헬퍼 (YYYY-MM-DD) */
+        function toDateKey(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+            const d = String(dateObj.getDate()).padStart(2, "0");
+            return `${y}-${m}-${d}`;
+        }
+
+        function formatKoreanDate(dateKey) {
+            const parts = dateKey.split("-");
+            if (parts.length !== 3) return dateKey;
+            return `${Number(parts[0])}년 ${Number(parts[1])}월 ${Number(parts[2])}일`;
+        }
+
+        /* 책방 기록 저장 기능 */
+        const STORAGE_KEY = "myBookshopRecords";
+
+        function saveBook(card) {
+            const cardId = card.dataset.bookCard;
+            const preview = card.querySelector(".cover-preview");
+
+            const record = {
+                title: card.querySelector(".book-title-input").value,
+                author: card.querySelector(".book-author-input").value,
+                review: card.querySelector(".book-review-input").value,
+                rating: Number(card.dataset.rating || 0),
+                image: preview.getAttribute("src") || ""
+            };
+
+            try {
+                const records = JSON.parse(
+                    localStorage.getItem(STORAGE_KEY) || "{}"
+                );
+
+                records[cardId] = record;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+            } catch (error) {
+                alert("저장 공간이 부족합니다. 사진 크기를 줄여 주세요.");
+            }
+        }
+
+        /* 별점 표시 기능 */
+        function setRating(card, rating) {
+            card.dataset.rating = rating;
+
+            card.querySelectorAll(".star-rating button").forEach(function(star) {
+                const value = Number(star.dataset.rating);
+                star.classList.toggle("selected", value <= rating);
+            });
+        }
+
+        /* 저장된 책 기록 불러오기 */
+        function loadBooks() {
+            let records = {};
+
+            try {
+                records = JSON.parse(
+                    localStorage.getItem(STORAGE_KEY) || "{}"
+                );
+            } catch (error) {
+                records = {};
+            }
+
+            document.querySelectorAll("[data-book-card]").forEach(function(card) {
+                const record = records[card.dataset.bookCard];
+
+                if (!record) return;
+
+                card.querySelector(".book-title-input").value = record.title || "";
+                card.querySelector(".book-author-input").value = record.author || "";
+                card.querySelector(".book-review-input").value = record.review || "";
+
+                if (record.image) {
+                    const preview = card.querySelector(".cover-preview");
+                    preview.src = record.image;
+                    preview.style.display = "block";
+                    card.querySelector(".cover-placeholder").style.display = "none";
+                }
+
+                setRating(card, record.rating || 0);
+            });
+        }
+
+        /* 책 카드별 기능 연결 */
+        document.querySelectorAll("[data-book-card]").forEach(function(card) {
+
+            // 제목, 작가, 감상 자동 저장
+            card.querySelectorAll(
+                ".book-title-input, .book-author-input, .book-review-input"
+            ).forEach(function(input) {
+                input.addEventListener("input", function() {
+                    saveBook(card);
+                });
+            });
+
+            // 표지 사진 업로드
+            const fileInput = card.querySelector(".cover-input");
+
+            fileInput.addEventListener("change", function(event) {
+                const file = event.target.files[0];
+
+                if (!file) return;
+
+                if (!file.type.startsWith("image/")) {
+                    alert("이미지 파일을 선택해 주세요.");
+                    return;
+                }
+
+                const reader = new FileReader();
+
+                reader.onload = function(e) {
+                    const preview = card.querySelector(".cover-preview");
+
+                    preview.src = e.target.result;
+                    preview.style.display = "block";
+
+                    card.querySelector(".cover-placeholder").style.display = "none";
+
+                    saveBook(card);
+                };
+
+                reader.readAsDataURL(file);
+            });
+
+            // 별점 선택
+            card.querySelectorAll(".star-rating button").forEach(function(star) {
+                star.addEventListener("click", function() {
+                    const rating = Number(star.dataset.rating);
+                    setRating(card, rating);
+                    saveBook(card);
+                });
+            });
+        });
+
+        /* =================================
+           달력형 독서 일지 저장 및 렌더링
+        ================================= */
+        const JOURNAL_KEY = "myBookshopJournal";
+        let journalEntries = JSON.parse(localStorage.getItem(JOURNAL_KEY) || "[]");
+
+        // 기존 기록에 dateKey가 없다면 생성일 기준으로 보정
+        const todayDate = new Date();
+        const todayKey = toDateKey(todayDate);
+
+        journalEntries = journalEntries.map(function(entry) {
+            if (entry.dateKey) return entry;
+            const d = entry.id ? new Date(entry.id) : new Date();
+            return Object.assign({}, entry, {
+                dateKey: isNaN(d.getTime()) ? todayKey : toDateKey(d)
+            });
+        });
+
+        let currentYear = todayDate.getFullYear();
+        let currentMonth = todayDate.getMonth(); // 0 ~ 11
+        let selectedDateKey = todayKey;
+
+        function saveJournal() {
+            localStorage.setItem(JOURNAL_KEY, JSON.stringify(journalEntries));
+        }
+
+        function updateSelectedDateUI() {
+            const labelEl = document.getElementById("selectedDateLabel");
+            const titleEl = document.getElementById("selectedListTitle");
+            if (labelEl) labelEl.textContent = formatKoreanDate(selectedDateKey);
+            if (titleEl) titleEl.textContent = `${formatKoreanDate(selectedDateKey)}의 독서 일지`;
+        }
+
+        function renderCalendar() {
+            const monthTitle = document.getElementById("calendarMonthTitle");
+            const daysContainer = document.getElementById("calendarDays");
+
+            monthTitle.textContent = `${currentYear}년 ${currentMonth + 1}월`;
+
+            // 날짜별 기록 개수 집계
+            const countByDate = {};
+            journalEntries.forEach(function(entry) {
+                countByDate[entry.dateKey] = (countByDate[entry.dateKey] || 0) + 1;
+            });
+
+            const firstDayOfWeek = new Date(currentYear, currentMonth, 1).getDay();
+            const lastDate = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+            let html = "";
+
+            // 1일 이전 빈 칸
+            for (let i = 0; i < firstDayOfWeek; i++) {
+                html += '<div class="calendar-day empty"></div>';
+            }
+
+            // 날짜 칸 생성
+            for (let day = 1; day <= lastDate; day++) {
+                const dateObj = new Date(currentYear, currentMonth, day);
+                const dateKey = toDateKey(dateObj);
+                const dayOfWeek = dateObj.getDay();
+                const entryCount = countByDate[dateKey] || 0;
+
+                const classes = ["calendar-day"];
+                if (dayOfWeek === 0) classes.push("sun");
+                if (dayOfWeek === 6) classes.push("sat");
+                if (dateKey === todayKey) classes.push("today");
+                if (dateKey === selectedDateKey) classes.push("selected");
+                if (entryCount > 0) classes.push("has-entry");
+
+                const firstBookTitle = entryCount > 0
+                    ? journalEntries.find(function(e) { return e.dateKey === dateKey; }).title
+                    : "";
+
+                html += `
+                    <button type="button" class="${classes.join(" ")}" data-date="${dateKey}">
+                        <span class="day-number">${day}</span>
+                        ${entryCount > 0
+                            ? `<span class="day-badge" title="${escapeHtml(firstBookTitle)}">📖 ${entryCount}</span>`
+                            : '<span class="day-badge-placeholder"></span>'}
+                    </button>
+                `;
+            }
+
+            daysContainer.innerHTML = html;
+
+            // 날짜 클릭 이벤트 연결
+            daysContainer.querySelectorAll(".calendar-day[data-date]").forEach(function(btn) {
+                btn.addEventListener("click", function() {
+                    selectedDateKey = btn.dataset.date;
+                    updateSelectedDateUI();
+                    renderCalendar();
+                    renderJournal();
+                });
+            });
+        }
+
+        function renderJournal() {
+            const listEl = document.getElementById("journalList");
+            const filtered = journalEntries.filter(function(entry) {
+                return entry.dateKey === selectedDateKey;
+            });
+
+            if (!filtered.length) {
+                listEl.innerHTML = `<div class="empty-list-msg">${formatKoreanDate(selectedDateKey)}에 작성된 독서 일지가 없습니다.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(function(entry) {
+                return `
+                    <article class="entry-card">
+                        <div class="entry-card-body">
+                            <h3 class="entry-card-title">📖 ${escapeHtml(entry.title)}</h3>
+                            <div class="entry-card-meta">${escapeHtml(formatKoreanDate(entry.dateKey))}</div>
+                            ${entry.quote ? `<blockquote class="entry-quote">"${escapeHtml(entry.quote)}"</blockquote>` : ""}
+                            <p class="entry-text">${escapeHtml(entry.note)}</p>
+                        </div>
+                        <div class="entry-actions">
+                            <button type="button" class="delete-btn" onclick="deleteJournal(${entry.id})">삭제</button>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function deleteJournal(id) {
+            journalEntries = journalEntries.filter(function(item) {
+                return item.id !== id;
+            });
+            saveJournal();
+            renderCalendar();
+            renderJournal();
+        }
+
+        document.getElementById("prevMonthBtn").addEventListener("click", function() {
+            currentMonth -= 1;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear -= 1;
+            }
+            renderCalendar();
+        });
+
+        document.getElementById("nextMonthBtn").addEventListener("click", function() {
+            currentMonth += 1;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear += 1;
+            }
+            renderCalendar();
+        });
+
+        document.getElementById("todayBtn").addEventListener("click", function() {
+            const now = new Date();
+            currentYear = now.getFullYear();
+            currentMonth = now.getMonth();
+            selectedDateKey = toDateKey(now);
+            updateSelectedDateUI();
+            renderCalendar();
+            renderJournal();
+        });
+
+        document.getElementById("journalForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            journalEntries.unshift({
+                id: Date.now(),
+                dateKey: selectedDateKey,
+                title: document.getElementById("journal-title").value.trim(),
+                quote: document.getElementById("journal-quote").value.trim(),
+                note: document.getElementById("journal-note").value.trim(),
+                date: formatKoreanDate(selectedDateKey)
+            });
+
+            saveJournal();
+            renderCalendar();
+            renderJournal();
+            e.target.reset();
+        });
+
+        /* 버킷리스트 저장, 렌더링 및 책방 카드 이동 */
+        const WISHLIST_KEY = "myBookshopWishlist";
+        let wishlistItems = JSON.parse(localStorage.getItem(WISHLIST_KEY) || "[]");
+
+        function saveWishlist() {
+            localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlistItems));
+        }
+
+        function renderWishlist() {
+            const listEl = document.getElementById("wishlistList");
+
+            if (!wishlistItems.length) {
+                listEl.innerHTML = '<div class="empty-list-msg">읽고 싶은 책 버킷리스트가 비어 있습니다.</div>';
+                return;
+            }
+
+            listEl.innerHTML = wishlistItems.map(function(item) {
+                return `
+                    <article class="entry-card">
+                        <div class="entry-card-body">
+                            <h3 class="entry-card-title">${escapeHtml(item.title)}</h3>
+                            <div class="entry-card-meta">작가: ${escapeHtml(item.author)}</div>
+                            ${item.memo ? `<p class="entry-text">${escapeHtml(item.memo)}</p>` : ""}
+                        </div>
+                        <div class="entry-actions">
+                            <button type="button" class="move-btn" onclick="moveWishlistToBookshelf(${item.id})">책방으로 이동</button>
+                            <button type="button" class="delete-btn" onclick="deleteWishlist(${item.id})">삭제</button>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function deleteWishlist(id) {
+            wishlistItems = wishlistItems.filter(function(item) {
+                return item.id !== id;
+            });
+            saveWishlist();
+            renderWishlist();
+        }
+
+        function moveWishlistToBookshelf(id) {
+            const target = wishlistItems.find(function(item) {
+                return item.id === id;
+            });
+            if (!target) return;
+
+            const cards = Array.from(document.querySelectorAll("[data-book-card]"));
+            const emptyCard = cards.find(function(card) {
+                return !card.querySelector(".book-title-input").value.trim();
+            });
+            const targetCard = emptyCard || cards[0];
+
+            if (targetCard) {
+                targetCard.querySelector(".book-title-input").value = target.title;
+                targetCard.querySelector(".book-author-input").value = target.author;
+                if (target.memo && !targetCard.querySelector(".book-review-input").value.trim()) {
+                    targetCard.querySelector(".book-review-input").value = target.memo;
+                }
+                saveBook(targetCard);
+            }
+
+            deleteWishlist(id);
+            showScreen("bookshelf");
+        }
+
+        document.getElementById("wishlistForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            wishlistItems.unshift({
+                id: Date.now(),
+                title: document.getElementById("wish-title").value.trim(),
+                author: document.getElementById("wish-author").value.trim(),
+                memo: document.getElementById("wish-memo").value.trim()
+            });
+
+            saveWishlist();
+            renderWishlist();
+            e.target.reset();
+        });
+
+        // 페이지가 열리면 기록 불러오기
+        loadBooks();
+        updateSelectedDateUI();
+        renderCalendar();
+        renderJournal();
+        renderWishlist();
+    </script>
+
+</body>
+</html>
