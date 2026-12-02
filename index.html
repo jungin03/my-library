@@ -321,15 +321,16 @@
         }
 
         /* 별점 표시 기능 */
-        function setRating(card, rating) {
-            card.dataset.rating = rating;
+function setRating(card, rating) {
+    card.dataset.rating = rating;
 
-            card.querySelectorAll(".star-rating button").forEach(function(star) {
-                const value = Number(star.dataset.rating);
-                star.classList.toggle("selected", value <= rating);
-            });
-        }
+    card.querySelectorAll(".star-rating button").forEach(function(star) {
+        const value = Number(star.dataset.rating);
 
+        star.classList.toggle("selected", value <= rating);
+        star.classList.toggle("half", value - 0.5 === rating);
+    });
+}
         /* 저장된 책 기록 불러오기 */
         function loadBooks() {
             let records = {};
@@ -404,14 +405,21 @@
             });
 
             // 별점 선택
-            card.querySelectorAll(".star-rating button").forEach(function(star) {
-                star.addEventListener("click", function() {
-                    const rating = Number(star.dataset.rating);
-                    setRating(card, rating);
-                    saveBook(card);
-                });
-            });
-        });
+card.querySelectorAll(".star-rating button").forEach(function(star) {
+    star.addEventListener("click", function(event) {
+        const rect = star.getBoundingClientRect();
+        const clickPosition = event.clientX - rect.left;
+
+        const value = Number(star.dataset.rating);
+
+        const rating = clickPosition < rect.width / 2
+            ? value - 0.5
+            : value;
+
+        setRating(card, rating);
+        saveBook(card);
+    });
+});
 
         // 페이지가 열리면 기록 불러오기
         loadBooks();

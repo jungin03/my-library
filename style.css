@@ -465,17 +465,28 @@ footer {
 
 .star-rating button {
     padding: 2px;
-
     color: #CFC3B0;
     background: transparent;
     border: none;
-
     font-size: 27px;
     cursor: pointer;
 }
 
+/* 별 전체 색칠 */
 .star-rating button.selected {
     color: #C39A62;
+}
+
+/* 별 절반 색칠 */
+.star-rating button.half {
+    background: linear-gradient(
+        to right,
+        #C39A62 50%,
+        #CFC3B0 50%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
 }
 
 /* 느낀 점 입력 */
