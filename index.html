@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -6,6 +5,140 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>나의 책방 기록</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* 독서 일지 & 버킷리스트 추가 UI 스타일 (style.css와 자연스럽게 어울리도록 구성) */
+        .entry-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 640px;
+            margin: 20px auto 28px;
+            padding: 20px;
+            border: 1px solid #e2ddd5;
+            border-radius: 12px;
+            background: #fdfcfa;
+            text-align: left;
+        }
+
+        .entry-form label {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .entry-form input,
+        .entry-form textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d5cfc4;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+
+        .entry-form textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .primary-action-btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            background: #4a3f35;
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .primary-action-btn:hover {
+            opacity: 0.92;
+        }
+
+        .entry-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 640px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .entry-card {
+            padding: 16px;
+            border: 1px solid #e2ddd5;
+            border-radius: 12px;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .entry-card-body {
+            flex: 1;
+        }
+
+        .entry-card-title {
+            margin: 0 0 4px;
+            font-size: 1.05rem;
+        }
+
+        .entry-card-meta {
+            font-size: 0.82rem;
+            color: #777;
+            margin-bottom: 8px;
+        }
+
+        .entry-quote {
+            margin: 8px 0;
+            padding-left: 10px;
+            border-left: 3px solid #8c7a6b;
+            font-style: italic;
+            color: #555;
+        }
+
+        .entry-text {
+            margin: 0;
+            white-space: pre-wrap;
+            line-height: 1.5;
+        }
+
+        .entry-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .move-btn,
+        .delete-btn {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+
+        .move-btn {
+            background: #eef2ff;
+            color: #2d4373;
+        }
+
+        .delete-btn {
+            background: #fdecec;
+            color: #c0392b;
+        }
+
+        .empty-list-msg {
+            text-align: center;
+            color: #777;
+            padding: 24px;
+            border: 1px dashed #d5cfc4;
+            border-radius: 12px;
+            background: #fdfcfa;
+        }
+    </style>
 </head>
 
 <body>
@@ -52,118 +185,113 @@
             </div>
         </section>
 
+        <!-- 책방 화면 -->
+        <section id="bookshelf" class="screen">
 
-        
-<!-- 책방 화면 -->
-<section id="bookshelf" class="screen">
+            <button class="back-button" onclick="showScreen('home')">
+                ← 처음으로
+            </button>
 
-    <button class="back-button" onclick="showScreen('home')">
-        ← 처음으로
-    </button>
+            <h2>나의 책방</h2>
+            <p>내가 읽은 책들을 모아두는 공간</p>
 
-    <h2>나의 책방</h2>
-    <p>내가 읽은 책들을 모아두는 공간</p>
+            <div class="book-grid">
 
-    <div class="book-grid">
+                <!-- 책 기록 1 -->
+                <article class="book-card" data-book-card="1">
 
-        <!-- 책 기록 1 -->
-        <article class="book-card" data-book-card="1">
+                    <label class="cover-upload">
+                        <img class="cover-preview" alt="책 표지 미리보기">
+                        <span class="cover-placeholder">
+                            <span class="cover-icon">＋</span>
+                            <span>책 표지 추가하기</span>
+                        </span>
+                        <input class="cover-input" type="file" accept="image/*">
+                    </label>
 
-            <label class="cover-upload">
-                <img class="cover-preview" alt="책 표지 미리보기">
-                <span class="cover-placeholder">
-                    <span class="cover-icon">＋</span>
-                    <span>책 표지 추가하기</span>
-                </span>
-                <input class="cover-input" type="file" accept="image/*">
-            </label>
+                    <input class="book-title-input" type="text"
+                           placeholder="책 제목을 입력하세요">
 
-            <input class="book-title-input" type="text"
-                   placeholder="책 제목을 입력하세요">
+                    <input class="book-author-input" type="text"
+                           placeholder="작가 이름을 입력하세요">
 
-            <input class="book-author-input" type="text"
-                   placeholder="작가 이름을 입력하세요">
+                    <div class="star-rating" aria-label="별점 선택">
+                        <button type="button" data-rating="1">★</button>
+                        <button type="button" data-rating="2">★</button>
+                        <button type="button" data-rating="3">★</button>
+                        <button type="button" data-rating="4">★</button>
+                        <button type="button" data-rating="5">★</button>
+                    </div>
 
-            <div class="star-rating" aria-label="별점 선택">
-                <button type="button" data-rating="1">★</button>
-                <button type="button" data-rating="2">★</button>
-                <button type="button" data-rating="3">★</button>
-                <button type="button" data-rating="4">★</button>
-                <button type="button" data-rating="5">★</button>
+                    <textarea class="book-review-input"
+                              placeholder="책을 읽고 느낀 점을 기록해 보세요."></textarea>
+
+                </article>
+
+                <!-- 책 기록 2 -->
+                <article class="book-card" data-book-card="2">
+
+                    <label class="cover-upload">
+                        <img class="cover-preview" alt="책 표지 미리보기">
+                        <span class="cover-placeholder">
+                            <span class="cover-icon">＋</span>
+                            <span>책 표지 추가하기</span>
+                        </span>
+                        <input class="cover-input" type="file" accept="image/*">
+                    </label>
+
+                    <input class="book-title-input" type="text"
+                           placeholder="책 제목을 입력하세요">
+
+                    <input class="book-author-input" type="text"
+                           placeholder="작가 이름을 입력하세요">
+
+                    <div class="star-rating" aria-label="별점 선택">
+                        <button type="button" data-rating="1">★</button>
+                        <button type="button" data-rating="2">★</button>
+                        <button type="button" data-rating="3">★</button>
+                        <button type="button" data-rating="4">★</button>
+                        <button type="button" data-rating="5">★</button>
+                    </div>
+
+                    <textarea class="book-review-input"
+                              placeholder="책을 읽고 느낀 점을 기록해 보세요."></textarea>
+
+                </article>
+
+                <!-- 책 기록 3 -->
+                <article class="book-card" data-book-card="3">
+
+                    <label class="cover-upload">
+                        <img class="cover-preview" alt="책 표지 미리보기">
+                        <span class="cover-placeholder">
+                            <span class="cover-icon">＋</span>
+                            <span>책 표지 추가하기</span>
+                        </span>
+                        <input class="cover-input" type="file" accept="image/*">
+                    </label>
+
+                    <input class="book-title-input" type="text"
+                           placeholder="책 제목을 입력하세요">
+
+                    <input class="book-author-input" type="text"
+                           placeholder="작가 이름을 입력하세요">
+
+                    <div class="star-rating" aria-label="별점 선택">
+                        <button type="button" data-rating="1">★</button>
+                        <button type="button" data-rating="2">★</button>
+                        <button type="button" data-rating="3">★</button>
+                        <button type="button" data-rating="4">★</button>
+                        <button type="button" data-rating="5">★</button>
+                    </div>
+
+                    <textarea class="book-review-input"
+                              placeholder="책을 읽고 느낀 점을 기록해 보세요."></textarea>
+
+                </article>
+
             </div>
-
-            <textarea class="book-review-input"
-                      placeholder="책을 읽고 느낀 점을 기록해 보세요."></textarea>
-
-        </article>
-
-
-        <!-- 책 기록 2 -->
-        <article class="book-card" data-book-card="2">
-
-            <label class="cover-upload">
-                <img class="cover-preview" alt="책 표지 미리보기">
-                <span class="cover-placeholder">
-                    <span class="cover-icon">＋</span>
-                    <span>책 표지 추가하기</span>
-                </span>
-                <input class="cover-input" type="file" accept="image/*">
-            </label>
-
-            <input class="book-title-input" type="text"
-                   placeholder="책 제목을 입력하세요">
-
-            <input class="book-author-input" type="text"
-                   placeholder="작가 이름을 입력하세요">
-
-            <div class="star-rating" aria-label="별점 선택">
-                <button type="button" data-rating="1">★</button>
-                <button type="button" data-rating="2">★</button>
-                <button type="button" data-rating="3">★</button>
-                <button type="button" data-rating="4">★</button>
-                <button type="button" data-rating="5">★</button>
-            </div>
-
-            <textarea class="book-review-input"
-                      placeholder="책을 읽고 느낀 점을 기록해 보세요."></textarea>
-
-        </article>
-
-
-        <!-- 책 기록 3 -->
-        <article class="book-card" data-book-card="3">
-
-            <label class="cover-upload">
-                <img class="cover-preview" alt="책 표지 미리보기">
-                <span class="cover-placeholder">
-                    <span class="cover-icon">＋</span>
-                    <span>책 표지 추가하기</span>
-                </span>
-                <input class="cover-input" type="file" accept="image/*">
-            </label>
-
-            <input class="book-title-input" type="text"
-                   placeholder="책 제목을 입력하세요">
-
-            <input class="book-author-input" type="text"
-                   placeholder="작가 이름을 입력하세요">
-
-            <div class="star-rating" aria-label="별점 선택">
-                <button type="button" data-rating="1">★</button>
-                <button type="button" data-rating="2">★</button>
-                <button type="button" data-rating="3">★</button>
-                <button type="button" data-rating="4">★</button>
-                <button type="button" data-rating="5">★</button>
-            </div>
-
-            <textarea class="book-review-input"
-                      placeholder="책을 읽고 느낀 점을 기록해 보세요."></textarea>
-
-        </article>
-
-    </div>
-</section>
-
+        </section>
 
         <!-- 독서 일지 화면 -->
         <section id="journal" class="screen">
@@ -175,8 +303,28 @@
             <h2>독서 일지</h2>
             <p>책을 읽으며 기억하고 싶은 문장과 감상을 기록하는 공간</p>
 
-        </section>
+            <form id="journalForm" class="entry-form">
+                <div>
+                    <label for="journal-title">책 제목</label>
+                    <input id="journal-title" type="text" placeholder="예: 나미야 잡화점의 기적" required>
+                </div>
 
+                <div>
+                    <label for="journal-quote">기억에 남는 문장 (선택)</label>
+                    <input id="journal-quote" type="text" placeholder="인상 깊었던 구절을 적어보세요">
+                </div>
+
+                <div>
+                    <label for="journal-note">감상 기록</label>
+                    <textarea id="journal-note" placeholder="오늘 읽은 부분에 대한 생각이나 감상을 남겨보세요." required></textarea>
+                </div>
+
+                <button type="submit" class="primary-action-btn">독서 일지 저장</button>
+            </form>
+
+            <div id="journalList" class="entry-list"></div>
+
+        </section>
 
         <!-- 버킷리스트 화면 -->
         <section id="wishlist" class="screen">
@@ -188,8 +336,28 @@
             <h2>독서 버킷리스트</h2>
             <p>앞으로 읽고 싶은 책들을 정리하는 공간</p>
 
-        </section>
+            <form id="wishlistForm" class="entry-form">
+                <div>
+                    <label for="wish-title">책 제목</label>
+                    <input id="wish-title" type="text" placeholder="읽고 싶은 책 제목" required>
+                </div>
 
+                <div>
+                    <label for="wish-author">작가</label>
+                    <input id="wish-author" type="text" placeholder="작가 이름" required>
+                </div>
+
+                <div>
+                    <label for="wish-memo">메모 / 읽고 싶은 이유 (선택)</label>
+                    <input id="wish-memo" type="text" placeholder="예: 관심 분야, 추천받은 책">
+                </div>
+
+                <button type="submit" class="primary-action-btn">버킷리스트 추가</button>
+            </form>
+
+            <div id="wishlistList" class="entry-list"></div>
+
+        </section>
 
         <!-- 도서 추천 화면 -->
         <section id="recommend" class="screen">
@@ -272,8 +440,6 @@
 
     </main>
 
-
-    
     <!-- 하단 -->
     <footer>
         <p>My Bookshop | 책과 함께하는 기록</p>
@@ -293,7 +459,17 @@
             window.scrollTo(0, 0);
         }
 
-        /* 책 기록 저장 기능 */
+        /* XSS 방지용 텍스트 이스케이프 헬퍼 */
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        /* 책방 기록 저장 기능 */
         const STORAGE_KEY = "myBookshopRecords";
 
         function saveBook(card) {
@@ -413,8 +589,148 @@
             });
         });
 
+        /* 독서 일지 저장 및 렌더링 */
+        const JOURNAL_KEY = "myBookshopJournal";
+        let journalEntries = JSON.parse(localStorage.getItem(JOURNAL_KEY) || "[]");
+
+        function saveJournal() {
+            localStorage.setItem(JOURNAL_KEY, JSON.stringify(journalEntries));
+        }
+
+        function renderJournal() {
+            const listEl = document.getElementById("journalList");
+
+            if (!journalEntries.length) {
+                listEl.innerHTML = '<div class="empty-list-msg">아직 작성된 독서 일지가 없습니다.</div>';
+                return;
+            }
+
+            listEl.innerHTML = journalEntries.map(function(entry) {
+                return `
+                    <article class="entry-card">
+                        <div class="entry-card-body">
+                            <h3 class="entry-card-title">${escapeHtml(entry.title)}</h3>
+                            <div class="entry-card-meta">${escapeHtml(entry.date)}</div>
+                            ${entry.quote ? `<blockquote class="entry-quote">"${escapeHtml(entry.quote)}"</blockquote>` : ""}
+                            <p class="entry-text">${escapeHtml(entry.note)}</p>
+                        </div>
+                        <div class="entry-actions">
+                            <button type="button" class="delete-btn" onclick="deleteJournal(${entry.id})">삭제</button>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function deleteJournal(id) {
+            journalEntries = journalEntries.filter(function(item) {
+                return item.id !== id;
+            });
+            saveJournal();
+            renderJournal();
+        }
+
+        document.getElementById("journalForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            journalEntries.unshift({
+                id: Date.now(),
+                title: document.getElementById("journal-title").value.trim(),
+                quote: document.getElementById("journal-quote").value.trim(),
+                note: document.getElementById("journal-note").value.trim(),
+                date: new Date().toLocaleDateString("ko-KR")
+            });
+
+            saveJournal();
+            renderJournal();
+            e.target.reset();
+        });
+
+        /* 버킷리스트 저장, 렌더링 및 책방 카드 이동 */
+        const WISHLIST_KEY = "myBookshopWishlist";
+        let wishlistItems = JSON.parse(localStorage.getItem(WISHLIST_KEY) || "[]");
+
+        function saveWishlist() {
+            localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlistItems));
+        }
+
+        function renderWishlist() {
+            const listEl = document.getElementById("wishlistList");
+
+            if (!wishlistItems.length) {
+                listEl.innerHTML = '<div class="empty-list-msg">읽고 싶은 책 버킷리스트가 비어 있습니다.</div>';
+                return;
+            }
+
+            listEl.innerHTML = wishlistItems.map(function(item) {
+                return `
+                    <article class="entry-card">
+                        <div class="entry-card-body">
+                            <h3 class="entry-card-title">${escapeHtml(item.title)}</h3>
+                            <div class="entry-card-meta">작가: ${escapeHtml(item.author)}</div>
+                            ${item.memo ? `<p class="entry-text">${escapeHtml(item.memo)}</p>` : ""}
+                        </div>
+                        <div class="entry-actions">
+                            <button type="button" class="move-btn" onclick="moveWishlistToBookshelf(${item.id})">책방으로 이동</button>
+                            <button type="button" class="delete-btn" onclick="deleteWishlist(${item.id})">삭제</button>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function deleteWishlist(id) {
+            wishlistItems = wishlistItems.filter(function(item) {
+                return item.id !== id;
+            });
+            saveWishlist();
+            renderWishlist();
+        }
+
+        function moveWishlistToBookshelf(id) {
+            const target = wishlistItems.find(function(item) {
+                return item.id === id;
+            });
+            if (!target) return;
+
+            const cards = Array.from(document.querySelectorAll("[data-book-card]"));
+            const emptyCard = cards.find(function(card) {
+                return !card.querySelector(".book-title-input").value.trim();
+            });
+            const targetCard = emptyCard || cards[0];
+
+            if (targetCard) {
+                targetCard.querySelector(".book-title-input").value = target.title;
+                targetCard.querySelector(".book-author-input").value = target.author;
+                if (target.memo && !targetCard.querySelector(".book-review-input").value.trim()) {
+                    targetCard.querySelector(".book-review-input").value = target.memo;
+                }
+                saveBook(targetCard);
+            }
+
+            deleteWishlist(id);
+            showScreen("bookshelf");
+        }
+
+        document.getElementById("wishlistForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            wishlistItems.unshift({
+                id: Date.now(),
+                title: document.getElementById("wish-title").value.trim(),
+                author: document.getElementById("wish-author").value.trim(),
+                memo: document.getElementById("wish-memo").value.trim()
+            });
+
+            saveWishlist();
+            renderWishlist();
+            e.target.reset();
+        });
+
         // 페이지가 열리면 기록 불러오기
         loadBooks();
+        renderJournal();
+        renderWishlist();
     </script>
 
 </body>
