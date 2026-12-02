@@ -1,6 +1,6 @@
 
 /* =================================
-   1. 기본 설정
+1. 기본 설정
 ================================= */
 
 * {
@@ -17,7 +17,7 @@ body {
 
 
 /* =================================
-   2. 상단 제목과 하단
+2. 상단 제목과 하단
 ================================= */
 
 header {
@@ -46,7 +46,7 @@ footer {
 
 
 /* =================================
-   3. 화면 기본 설정
+3. 화면 기본 설정
 ================================= */
 
 .screen {
@@ -67,7 +67,7 @@ footer {
 
 
 /* =================================
-   4. 메인 화면 소개 문구
+4. 메인 화면 소개 문구
 ================================= */
 
 .welcome {
@@ -88,7 +88,7 @@ footer {
 
 
 /* =================================
-   5. 메인 메뉴 - 빈티지 버튼
+5. 메인 메뉴 - 빈티지 책 버튼
 ================================= */
 
 .menu-container {
@@ -114,10 +114,10 @@ footer {
     color: #F4EBDD;
 
     background: linear-gradient(
-    135deg,
-    #49362B,
-    #76543C
-);
+        135deg,
+        #49362B,
+        #76543C
+    );
 
     border: 2px solid #30231E;
     border-radius: 5px 12px 12px 5px;
@@ -176,7 +176,7 @@ footer {
 
 
 /* =================================
-   6. 처음으로 버튼
+6. 처음으로 버튼
 ================================= */
 
 .back-button {
@@ -199,7 +199,7 @@ footer {
 
 
 /* =================================
-   7. 책방 화면
+7. 책방 화면
 ================================= */
 
 .book-grid {
@@ -226,7 +226,7 @@ footer {
 
 
 /* =================================
-   8. 도서 추천 화면
+8. 도서 추천 화면
 ================================= */
 
 .recommend-grid {
@@ -286,10 +286,9 @@ footer {
 
 
 /* =================================
-   9. 책방 - 독서 기록 카드
+9. 책 표지 업로드
 ================================= */
 
-/* 책 표지 업로드 영역 */
 .cover-upload {
     position: relative;
 
@@ -310,7 +309,6 @@ footer {
     cursor: pointer;
 }
 
-/* 사진 미리보기 */
 .cover-preview {
     display: none;
     width: 100%;
@@ -319,7 +317,6 @@ footer {
     background-color: #E9D9BD;
 }
 
-/* 사진이 없을 때 안내 문구 */
 .cover-placeholder {
     display: flex;
     flex-direction: column;
@@ -335,12 +332,15 @@ footer {
     color: #A47B4E;
 }
 
-/* 실제 파일 선택 버튼 숨기기 */
 .cover-input {
     display: none;
 }
 
-/* 책 제목과 작가 입력 */
+
+/* =================================
+10. 책 제목과 작가 입력
+================================= */
+
 .book-title-input,
 .book-author-input {
     width: 100%;
@@ -365,7 +365,6 @@ footer {
     font-size: 14px;
 }
 
-/* 입력칸 클릭 시 */
 .book-title-input:focus,
 .book-author-input:focus,
 .book-review-input:focus {
@@ -375,7 +374,7 @@ footer {
 
 
 /* =================================
-   10. 별점 - 0.5점 단위
+11. 별점 - 0.5점 단위
 ================================= */
 
 .star-rating {
@@ -421,7 +420,7 @@ footer {
 
 
 /* =================================
-   11. 느낀 점 입력
+12. 느낀 점 입력
 ================================= */
 
 .book-review-input {
@@ -450,7 +449,213 @@ footer {
 
 
 /* =================================
-   12. 모바일 화면
+13. 독서 일지 & 버킷리스트
+================================= */
+
+.entry-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 660px;
+    margin: 35px auto 32px;
+    padding: 24px;
+
+    background-color: #F4EBDD;
+    border: 1px solid #D8C4A5;
+    border-radius: 10px;
+
+    box-shadow: 0 5px 15px rgba(48, 35, 30, 0.10);
+    text-align: left;
+}
+
+.entry-form label {
+    display: block;
+    margin-bottom: 6px;
+
+    color: #49362B;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.entry-form input,
+.entry-form textarea {
+    width: 100%;
+    padding: 11px 13px;
+
+    color: #49362B;
+    background-color: #FFFCF5;
+
+    border: 1px solid #D8C4A5;
+    border-radius: 5px;
+
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.entry-form textarea {
+    min-height: 105px;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+.entry-form input:focus,
+.entry-form textarea:focus {
+    outline: 2px solid #C39A62;
+    border-color: #A47B4E;
+}
+
+.entry-form input::placeholder,
+.entry-form textarea::placeholder {
+    color: #A99A88;
+}
+
+.primary-action-btn {
+    padding: 12px 18px;
+
+    color: #F4EBDD;
+    background-color: #49362B;
+
+    border: none;
+    border-radius: 5px;
+
+    font-family: "Gowun Batang", serif;
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.primary-action-btn:hover {
+    background-color: #76543C;
+}
+
+
+/* =================================
+14. 저장된 기록 목록
+================================= */
+
+.entry-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    max-width: 660px;
+    margin: 0 auto;
+
+    text-align: left;
+}
+
+.entry-card {
+    padding: 20px;
+
+    background-color: #F4EBDD;
+    border: 1px solid #D8C4A5;
+    border-radius: 10px;
+
+    box-shadow: 0 4px 12px rgba(48, 35, 30, 0.08);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.entry-card-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.entry-card-title {
+    margin: 0 0 6px;
+
+    color: #30231E;
+    font-family: "Gowun Batang", serif;
+    font-size: 19px;
+}
+
+.entry-card-meta {
+    margin-bottom: 10px;
+    color: #8A6237;
+    font-size: 13px;
+}
+
+.entry-quote {
+    margin: 10px 0;
+    padding: 4px 0 4px 12px;
+
+    border-left: 3px solid #C39A62;
+
+    color: #5C4638;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.entry-text {
+    margin: 0;
+
+    color: #49362B;
+    font-size: 14px;
+    line-height: 1.7;
+
+    white-space: pre-wrap;
+}
+
+.entry-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.move-btn,
+.delete-btn {
+    padding: 7px 11px;
+
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+.move-btn {
+    color: #49362B;
+    background-color: #E9D9BD;
+    border: 1px solid #C39A62;
+}
+
+.move-btn:hover {
+    background-color: #C39A62;
+    color: #30231E;
+}
+
+.delete-btn {
+    color: #7A2E26;
+    background-color: #FFFCF5;
+    border: 1px solid #D4A59A;
+}
+
+.delete-btn:hover {
+    background-color: #F6DFDA;
+}
+
+.empty-list-msg {
+    padding: 28px 20px;
+
+    color: #766354;
+    background-color: #F4EBDD;
+
+    border: 1px dashed #A47B4E;
+    border-radius: 10px;
+
+    text-align: center;
+    font-size: 14px;
+}
+
+
+/* =================================
+15. 모바일 화면
 ================================= */
 
 @media (max-width: 600px) {
@@ -502,5 +707,20 @@ footer {
 
     .book-title-input {
         font-size: 17px;
+    }
+
+    .entry-form {
+        padding: 18px 16px;
+    }
+
+    .entry-card {
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    .entry-actions {
+        flex-direction: row;
+        width: 100%;
+        justify-content: flex-end;
     }
 }
