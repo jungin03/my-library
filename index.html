@@ -273,163 +273,149 @@
     </main>
 
 
+    
     <!-- 하단 -->
     <footer>
         <p>My Bookshop | 책과 함께하는 기록</p>
     </footer>
 
+    <!-- 자바스크립트 기능 -->
+    <script>
+        /* 화면 전환 기능 */
+        function showScreen(screenId) {
+            const screens = document.querySelectorAll(".screen");
 
-    <!-- 화면 전환 기능 -->
-    
-/* =================================
-   화면 전환 기능
-================================= */
+            screens.forEach(function(screen) {
+                screen.classList.remove("active");
+            });
 
-function showScreen(screenId) {
-    const screens = document.querySelectorAll(".screen");
-
-    screens.forEach(function(screen) {
-        screen.classList.remove("active");
-    });
-
-    document.getElementById(screenId).classList.add("active");
-
-    window.scrollTo(0, 0);
-}
-
-
-/* =================================
-   책방 기록 저장 기능
-================================= */
-
-const STORAGE_KEY = "myBookshopRecords";
-
-// 기록 저장
-function saveBook(card) {
-    const cardId = card.dataset.bookCard;
-
-    const record = {
-        title: card.querySelector(".book-title-input").value,
-        author: card.querySelector(".book-author-input").value,
-        review: card.querySelector(".book-review-input").value,
-        rating: Number(card.dataset.rating || 0),
-        image: card.querySelector(".cover-preview").src || ""
-    };
-
-    const records = JSON.parse(
-        localStorage.getItem(STORAGE_KEY) || "{}"
-    );
-
-    records[cardId] = record;
-
-    try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-    } catch (error) {
-        alert("저장 공간이 부족합니다. 사진 크기를 줄여 다시 등록해 주세요.");
-    }
-}
-
-
-// 저장된 기록 불러오기
-function loadBooks() {
-    const records = JSON.parse(
-        localStorage.getItem(STORAGE_KEY) || "{}"
-    );
-
-    document.querySelectorAll("[data-book-card]").forEach(function(card) {
-        const record = records[card.dataset.bookCard];
-
-        if (!record) return;
-
-        card.querySelector(".book-title-input").value = record.title || "";
-        card.querySelector(".book-author-input").value = record.author || "";
-        card.querySelector(".book-review-input").value = record.review || "";
-
-        if (record.image) {
-            const preview = card.querySelector(".cover-preview");
-            preview.src = record.image;
-            preview.style.display = "block";
-            card.querySelector(".cover-placeholder").style.display = "none";
+            document.getElementById(screenId).classList.add("active");
+            window.scrollTo(0, 0);
         }
 
-        setRating(card, record.rating || 0);
-    });
-}
+        /* 책 기록 저장 기능 */
+        const STORAGE_KEY = "myBookshopRecords";
 
-
-// 별점 표시
-function setRating(card, rating) {
-    card.dataset.rating = rating;
-
-    const stars = card.querySelectorAll(".star-rating button");
-
-    stars.forEach(function(star) {
-        const value = Number(star.dataset.rating);
-
-        star.classList.toggle("selected", value <= rating);
-    });
-}
-
-
-// 각 책 카드에 기능 연결
-document.querySelectorAll("[data-book-card]").forEach(function(card) {
-
-    // 제목, 작가, 느낀 점 입력 시 자동 저장
-    card.querySelectorAll(
-        ".book-title-input, .book-author-input, .book-review-input"
-    ).forEach(function(input) {
-        input.addEventListener("input", function() {
-            saveBook(card);
-        });
-    });
-
-
-    // 사진 선택 및 미리보기
-    const fileInput = card.querySelector(".cover-input");
-
-    fileInput.addEventListener("change", function(event) {
-        const file = event.target.files[0];
-
-        if (!file) return;
-
-        if (!file.type.startsWith("image/")) {
-            alert("이미지 파일을 선택해 주세요.");
-            return;
-        }
-
-        const reader = new FileReader();
-
-        reader.onload = function(e) {
+        function saveBook(card) {
+            const cardId = card.dataset.bookCard;
             const preview = card.querySelector(".cover-preview");
 
-            preview.src = e.target.result;
-            preview.style.display = "block";
+            const record = {
+                title: card.querySelector(".book-title-input").value,
+                author: card.querySelector(".book-author-input").value,
+                review: card.querySelector(".book-review-input").value,
+                rating: Number(card.dataset.rating || 0),
+                image: preview.getAttribute("src") || ""
+            };
 
-            card.querySelector(".cover-placeholder").style.display = "none";
+            try {
+                const records = JSON.parse(
+                    localStorage.getItem(STORAGE_KEY) || "{}"
+                );
 
-            saveBook(card);
-        };
+                records[cardId] = record;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+            } catch (error) {
+                alert("저장 공간이 부족합니다. 사진 크기를 줄여 주세요.");
+            }
+        }
 
-        reader.readAsDataURL(file);
-    });
+        /* 별점 표시 기능 */
+        function setRating(card, rating) {
+            card.dataset.rating = rating;
 
+            card.querySelectorAll(".star-rating button").forEach(function(star) {
+                const value = Number(star.dataset.rating);
+                star.classList.toggle("selected", value <= rating);
+            });
+        }
 
-    // 별점 클릭
-    card.querySelectorAll(".star-rating button").forEach(function(star) {
-        star.addEventListener("click", function() {
-            const rating = Number(star.dataset.rating);
+        /* 저장된 책 기록 불러오기 */
+        function loadBooks() {
+            let records = {};
 
-            setRating(card, rating);
-            saveBook(card);
+            try {
+                records = JSON.parse(
+                    localStorage.getItem(STORAGE_KEY) || "{}"
+                );
+            } catch (error) {
+                records = {};
+            }
+
+            document.querySelectorAll("[data-book-card]").forEach(function(card) {
+                const record = records[card.dataset.bookCard];
+
+                if (!record) return;
+
+                card.querySelector(".book-title-input").value = record.title || "";
+                card.querySelector(".book-author-input").value = record.author || "";
+                card.querySelector(".book-review-input").value = record.review || "";
+
+                if (record.image) {
+                    const preview = card.querySelector(".cover-preview");
+                    preview.src = record.image;
+                    preview.style.display = "block";
+                    card.querySelector(".cover-placeholder").style.display = "none";
+                }
+
+                setRating(card, record.rating || 0);
+            });
+        }
+
+        /* 책 카드별 기능 연결 */
+        document.querySelectorAll("[data-book-card]").forEach(function(card) {
+
+            // 제목, 작가, 감상 자동 저장
+            card.querySelectorAll(
+                ".book-title-input, .book-author-input, .book-review-input"
+            ).forEach(function(input) {
+                input.addEventListener("input", function() {
+                    saveBook(card);
+                });
+            });
+
+            // 표지 사진 업로드
+            const fileInput = card.querySelector(".cover-input");
+
+            fileInput.addEventListener("change", function(event) {
+                const file = event.target.files[0];
+
+                if (!file) return;
+
+                if (!file.type.startsWith("image/")) {
+                    alert("이미지 파일을 선택해 주세요.");
+                    return;
+                }
+
+                const reader = new FileReader();
+
+                reader.onload = function(e) {
+                    const preview = card.querySelector(".cover-preview");
+
+                    preview.src = e.target.result;
+                    preview.style.display = "block";
+
+                    card.querySelector(".cover-placeholder").style.display = "none";
+
+                    saveBook(card);
+                };
+
+                reader.readAsDataURL(file);
+            });
+
+            // 별점 선택
+            card.querySelectorAll(".star-rating button").forEach(function(star) {
+                star.addEventListener("click", function() {
+                    const rating = Number(star.dataset.rating);
+                    setRating(card, rating);
+                    saveBook(card);
+                });
+            });
         });
-    });
 
-});
-
-
-// 페이지를 열 때 저장된 기록 불러오기
-loadBooks();
-
+        // 페이지가 열리면 기록 불러오기
+        loadBooks();
+    </script>
 
 </body>
 </html>
