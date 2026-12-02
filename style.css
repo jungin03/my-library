@@ -814,6 +814,20 @@ footer {
     white-space: pre-wrap;
 }
 
+.entry-section {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed #D8C4A5;
+}
+
+.entry-section-label {
+    margin-bottom: 4px;
+    color: #76543C;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
 .entry-actions {
     display: flex;
     flex-direction: column;

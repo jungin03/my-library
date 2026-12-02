@@ -167,7 +167,7 @@
             </button>
 
             <h2>독서 일지</h2>
-            <p>날짜를 선택해 기억하고 싶은 문장과 감상을 기록해 보세요.</p>
+            <p>날짜를 선택해 책 내용 정리와 기억에 남는 문장, 나의 감상을 기록해 보세요.</p>
 
             <!-- 달력 컨테이너 -->
             <div class="calendar-wrapper">
@@ -211,8 +211,13 @@
                 </div>
 
                 <div>
-                    <label for="journal-note">감상 기록</label>
-                    <textarea id="journal-note" placeholder="이 날 읽은 부분에 대한 생각이나 감상을 남겨보세요." required></textarea>
+                    <label for="journal-summary">책 내용 정리</label>
+                    <textarea id="journal-summary" placeholder="읽은 부분의 줄거리, 핵심 개념이나 흐름을 요약해 보세요." required></textarea>
+                </div>
+
+                <div>
+                    <label for="journal-note">나의 감상</label>
+                    <textarea id="journal-note" placeholder="책 내용을 읽고 든 생각, 느낌이나 배운 점을 자유롭게 적어보세요." required></textarea>
                 </div>
 
                 <button type="submit" class="primary-action-btn">이 날짜에 독서 일지 저장</button>
@@ -503,26 +508,26 @@
             });
         });
 
-        /* =================================
+       /* =================================
            달력형 독서 일지 저장 및 렌더링
         ================================= */
         const JOURNAL_KEY = "myBookshopJournal";
         let journalEntries = JSON.parse(localStorage.getItem(JOURNAL_KEY) || "[]");
 
-        // 기존 기록에 dateKey가 없다면 생성일 기준으로 보정
         const todayDate = new Date();
         const todayKey = toDateKey(todayDate);
 
         journalEntries = journalEntries.map(function(entry) {
-            if (entry.dateKey) return entry;
             const d = entry.id ? new Date(entry.id) : new Date();
             return Object.assign({}, entry, {
-                dateKey: isNaN(d.getTime()) ? todayKey : toDateKey(d)
+                dateKey: entry.dateKey || (isNaN(d.getTime()) ? todayKey : toDateKey(d)),
+                summary: entry.summary || "",
+                note: entry.note || ""
             });
         });
 
         let currentYear = todayDate.getFullYear();
-        let currentMonth = todayDate.getMonth(); // 0 ~ 11
+        let currentMonth = todayDate.getMonth();
         let selectedDateKey = todayKey;
 
         function saveJournal() {
@@ -542,7 +547,6 @@
 
             monthTitle.textContent = `${currentYear}년 ${currentMonth + 1}월`;
 
-            // 날짜별 기록 개수 집계
             const countByDate = {};
             journalEntries.forEach(function(entry) {
                 countByDate[entry.dateKey] = (countByDate[entry.dateKey] || 0) + 1;
@@ -553,12 +557,10 @@
 
             let html = "";
 
-            // 1일 이전 빈 칸
             for (let i = 0; i < firstDayOfWeek; i++) {
                 html += '<div class="calendar-day empty"></div>';
             }
 
-            // 날짜 칸 생성
             for (let day = 1; day <= lastDate; day++) {
                 const dateObj = new Date(currentYear, currentMonth, day);
                 const dateKey = toDateKey(dateObj);
@@ -588,7 +590,6 @@
 
             daysContainer.innerHTML = html;
 
-            // 날짜 클릭 이벤트 연결
             daysContainer.querySelectorAll(".calendar-day[data-date]").forEach(function(btn) {
                 btn.addEventListener("click", function() {
                     selectedDateKey = btn.dataset.date;
@@ -617,7 +618,18 @@
                             <h3 class="entry-card-title">📖 ${escapeHtml(entry.title)}</h3>
                             <div class="entry-card-meta">${escapeHtml(formatKoreanDate(entry.dateKey))}</div>
                             ${entry.quote ? `<blockquote class="entry-quote">"${escapeHtml(entry.quote)}"</blockquote>` : ""}
-                            <p class="entry-text">${escapeHtml(entry.note)}</p>
+                            ${entry.summary ? `
+                                <div class="entry-section">
+                                    <div class="entry-section-label">책 내용 정리</div>
+                                    <p class="entry-text">${escapeHtml(entry.summary)}</p>
+                                </div>
+                            ` : ""}
+                            ${entry.note ? `
+                                <div class="entry-section">
+                                    <div class="entry-section-label">나의 감상</div>
+                                    <p class="entry-text">${escapeHtml(entry.note)}</p>
+                                </div>
+                            ` : ""}
                         </div>
                         <div class="entry-actions">
                             <button type="button" class="delete-btn" onclick="deleteJournal(${entry.id})">삭제</button>
@@ -672,6 +684,7 @@
                 dateKey: selectedDateKey,
                 title: document.getElementById("journal-title").value.trim(),
                 quote: document.getElementById("journal-quote").value.trim(),
+                summary: document.getElementById("journal-summary").value.trim(),
                 note: document.getElementById("journal-note").value.trim(),
                 date: formatKoreanDate(selectedDateKey)
             });
