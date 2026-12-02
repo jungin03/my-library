@@ -1,3 +1,4 @@
+
 /* =================================
 1. 기본 설정
 ================================= */
@@ -99,11 +100,7 @@ footer {
     padding: 15px;
 }
 
-/* 책 표지 */
 .book-button {
-    position: relative;
-    isolation: isolate;
-
     width: 100%;
     min-height: 210px;
     padding: 25px 20px;
@@ -117,13 +114,9 @@ footer {
     color: #F4EBDD;
 
     background: linear-gradient(
-        90deg,
-        #30231E 0%,
-        #49362B 9%,
-        #76543C 12%,
-        #76543C 88%,
-        #49362B 92%,
-        #30231E 100%
+        135deg,
+        #49362B,
+        #76543C
     );
 
     border: 2px solid #30231E;
@@ -142,22 +135,15 @@ footer {
 
 /* 책 제목 */
 .book-button span {
-    position: relative;
-    z-index: 1;
-
     font-family: "Gowun Batang", serif;
     font-size: 26px;
     font-weight: bold;
     letter-spacing: 2px;
-
     text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.35);
 }
 
 /* 영어 부제목 */
 .book-button small {
-    position: relative;
-    z-index: 1;
-
     color: #E5C99D;
     font-family: Georgia, serif;
     font-size: 13px;
@@ -230,32 +216,12 @@ footer {
     gap: 14px;
     min-width: 0;
     padding: 22px;
+
     background-color: #F4EBDD;
     border: 1px solid #D8C4A5;
     border-radius: 10px;
+
     box-shadow: 0 5px 15px rgba(48, 35, 30, 0.10);
-}
-
-.book-cover {
-    height: 220px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    color: #F4EBDD;
-    background-color: #76543C;
-
-    font-family: Georgia, serif;
-    letter-spacing: 3px;
-}
-
-.book-card h3 {
-    margin-bottom: 5px;
-}
-
-.rating {
-    color: #C39A62;
 }
 
 
@@ -320,61 +286,12 @@ footer {
 
 
 /* =================================
-9. 모바일 화면
-================================= */
-
-@media (max-width: 600px) {
-
-    header h1 {
-        font-size: 27px;
-    }
-
-    .screen {
-        padding: 40px 6%;
-    }
-
-    .welcome h2 {
-        font-size: 24px;
-    }
-
-    .menu-container {
-        gap: 25px 18px;
-        padding: 8px;
-    }
-
-    .book-button {
-        min-height: 155px;
-        padding: 20px 10px;
-    }
-
-    .book-button::after {
-        left: 10px;
-        width: 6px;
-    }
-
-    .book-button span {
-        font-size: 19px;
-        letter-spacing: 1px;
-    }
-
-    .book-button small {
-        font-size: 9px;
-        letter-spacing: 0.5px;
-    }
-
-    .book-grid,
-    .recommend-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-/* =================================
-10. 책방 - 독서 기록 카드
+9. 책 표지 업로드
 ================================= */
 
 .cover-upload {
     position: relative;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -384,6 +301,7 @@ footer {
     height: 260px;
 
     overflow: hidden;
+
     background-color: #E9D9BD;
     border: 1px dashed #A47B4E;
     border-radius: 6px;
@@ -418,6 +336,11 @@ footer {
     display: none;
 }
 
+
+/* =================================
+10. 책 제목과 작가 입력
+================================= */
+
 .book-title-input,
 .book-author-input {
     width: 100%;
@@ -449,6 +372,11 @@ footer {
     border-color: #A47B4E;
 }
 
+
+/* =================================
+11. 별점 - 0.5점 단위
+================================= */
+
 .star-rating {
     display: flex;
     justify-content: center;
@@ -456,6 +384,7 @@ footer {
 }
 
 .star-rating button {
+    display: inline-block;
     padding: 2px;
 
     color: #CFC3B0;
@@ -463,12 +392,36 @@ footer {
     border: none;
 
     font-size: 27px;
+    line-height: 1;
     cursor: pointer;
+
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
 }
 
+/* 별 전체 색칠 */
 .star-rating button.selected {
     color: #C39A62;
 }
+
+/* 별 절반 색칠 */
+.star-rating button.half {
+    background: linear-gradient(
+        to right,
+        #C39A62 50%,
+        #CFC3B0 50%
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+
+/* =================================
+12. 느낀 점 입력
+================================= */
 
 .book-review-input {
     width: 100%;
@@ -494,23 +447,9 @@ footer {
     color: #A99A88;
 }
 
-@media (max-width: 600px) {
-    .book-card {
-        padding: 16px;
-    }
-
-    .cover-upload {
-        height: 230px;
-    }
-
-    .book-title-input {
-        font-size: 17px;
-    }
-}
-
 
 /* =================================
-11. 독서 일지 & 버킷리스트
+13. 독서 일지 & 버킷리스트
 ================================= */
 
 .entry-form {
@@ -520,9 +459,11 @@ footer {
     max-width: 660px;
     margin: 35px auto 32px;
     padding: 24px;
+
     background-color: #F4EBDD;
     border: 1px solid #D8C4A5;
     border-radius: 10px;
+
     box-shadow: 0 5px 15px rgba(48, 35, 30, 0.10);
     text-align: left;
 }
@@ -530,6 +471,7 @@ footer {
 .entry-form label {
     display: block;
     margin-bottom: 6px;
+
     color: #49362B;
     font-size: 14px;
     font-weight: bold;
@@ -539,10 +481,13 @@ footer {
 .entry-form textarea {
     width: 100%;
     padding: 11px 13px;
+
     color: #49362B;
     background-color: #FFFCF5;
+
     border: 1px solid #D8C4A5;
     border-radius: 5px;
+
     font-family: inherit;
     font-size: 14px;
 }
@@ -566,13 +511,17 @@ footer {
 
 .primary-action-btn {
     padding: 12px 18px;
+
     color: #F4EBDD;
     background-color: #49362B;
+
     border: none;
     border-radius: 5px;
+
     font-family: "Gowun Batang", serif;
     font-size: 15px;
     font-weight: bold;
+
     cursor: pointer;
     transition: background-color 0.2s ease;
 }
@@ -581,21 +530,31 @@ footer {
     background-color: #76543C;
 }
 
+
+/* =================================
+14. 저장된 기록 목록
+================================= */
+
 .entry-list {
     display: flex;
     flex-direction: column;
     gap: 14px;
+
     max-width: 660px;
     margin: 0 auto;
+
     text-align: left;
 }
 
 .entry-card {
     padding: 20px;
+
     background-color: #F4EBDD;
     border: 1px solid #D8C4A5;
     border-radius: 10px;
+
     box-shadow: 0 4px 12px rgba(48, 35, 30, 0.08);
+
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -609,6 +568,7 @@ footer {
 
 .entry-card-title {
     margin: 0 0 6px;
+
     color: #30231E;
     font-family: "Gowun Batang", serif;
     font-size: 19px;
@@ -623,7 +583,9 @@ footer {
 .entry-quote {
     margin: 10px 0;
     padding: 4px 0 4px 12px;
+
     border-left: 3px solid #C39A62;
+
     color: #5C4638;
     font-style: italic;
     line-height: 1.6;
@@ -631,9 +593,11 @@ footer {
 
 .entry-text {
     margin: 0;
+
     color: #49362B;
     font-size: 14px;
     line-height: 1.7;
+
     white-space: pre-wrap;
 }
 
@@ -647,9 +611,11 @@ footer {
 .move-btn,
 .delete-btn {
     padding: 7px 11px;
+
     border-radius: 5px;
     font-family: inherit;
     font-size: 12px;
+
     cursor: pointer;
 }
 
@@ -676,15 +642,73 @@ footer {
 
 .empty-list-msg {
     padding: 28px 20px;
+
     color: #766354;
     background-color: #F4EBDD;
+
     border: 1px dashed #A47B4E;
     border-radius: 10px;
+
     text-align: center;
     font-size: 14px;
 }
 
+
+/* =================================
+15. 모바일 화면
+================================= */
+
 @media (max-width: 600px) {
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    .screen {
+        padding: 40px 6%;
+    }
+
+    .welcome h2 {
+        font-size: 24px;
+    }
+
+    .menu-container {
+        gap: 25px 18px;
+        padding: 8px;
+    }
+
+    .book-button {
+        min-height: 155px;
+        padding: 20px 10px;
+    }
+
+    .book-button span {
+        font-size: 19px;
+        letter-spacing: 1px;
+    }
+
+    .book-button small {
+        font-size: 9px;
+        letter-spacing: 0.5px;
+    }
+
+    .book-grid,
+    .recommend-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .book-card {
+        padding: 16px;
+    }
+
+    .cover-upload {
+        height: 230px;
+    }
+
+    .book-title-input {
+        font-size: 17px;
+    }
+
     .entry-form {
         padding: 18px 16px;
     }
