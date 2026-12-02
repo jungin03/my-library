@@ -53,44 +53,116 @@
         </section>
 
 
-        <!-- 책방 화면 -->
-        <section id="bookshelf" class="screen">
+        
+<!-- 책방 화면 -->
+<section id="bookshelf" class="screen">
 
-            <button class="back-button" onclick="showScreen('home')">
-                ← 처음으로
-            </button>
+    <button class="back-button" onclick="showScreen('home')">
+        ← 처음으로
+    </button>
 
-            <h2>나의 책방</h2>
-            <p>내가 읽은 책들을 모아두는 공간</p>
+    <h2>나의 책방</h2>
+    <p>내가 읽은 책들을 모아두는 공간</p>
 
-            <div class="book-grid">
+    <div class="book-grid">
 
-                <article class="book-card">
-                    <div class="book-cover">BOOK 01</div>
-                    <h3>책 제목</h3>
-                    <p>작가 이름</p>
-                    <p class="rating">★★★★★</p>
-                    <p>책을 읽고 느낀 점을 기록해 보세요.</p>
-                </article>
+        <!-- 책 기록 1 -->
+        <article class="book-card" data-book-card="1">
 
-                <article class="book-card">
-                    <div class="book-cover">BOOK 02</div>
-                    <h3>책 제목</h3>
-                    <p>작가 이름</p>
-                    <p class="rating">★★★★☆</p>
-                    <p>기억에 남는 감상을 기록해 보세요.</p>
-                </article>
+            <label class="cover-upload">
+                <img class="cover-preview" alt="책 표지 미리보기">
+                <span class="cover-placeholder">
+                    <span class="cover-icon">＋</span>
+                    <span>책 표지 추가하기</span>
+                </span>
+                <input class="cover-input" type="file" accept="image/*">
+            </label>
 
-                <article class="book-card">
-                    <div class="book-cover">BOOK 03</div>
-                    <h3>책 제목</h3>
-                    <p>작가 이름</p>
-                    <p class="rating">★★★★★</p>
-                    <p>나만의 독서 기록을 남겨 보세요.</p>
-                </article>
+            <input class="book-title-input" type="text"
+                   placeholder="책 제목을 입력하세요">
 
+            <input class="book-author-input" type="text"
+                   placeholder="작가 이름을 입력하세요">
+
+            <div class="star-rating" aria-label="별점 선택">
+                <button type="button" data-rating="1">★</button>
+                <button type="button" data-rating="2">★</button>
+                <button type="button" data-rating="3">★</button>
+                <button type="button" data-rating="4">★</button>
+                <button type="button" data-rating="5">★</button>
             </div>
-        </section>
+
+            <textarea class="book-review-input"
+                      placeholder="책을 읽고 느낀 점을 기록해 보세요."></textarea>
+
+        </article>
+
+
+        <!-- 책 기록 2 -->
+        <article class="book-card" data-book-card="2">
+
+            <label class="cover-upload">
+                <img class="cover-preview" alt="책 표지 미리보기">
+                <span class="cover-placeholder">
+                    <span class="cover-icon">＋</span>
+                    <span>책 표지 추가하기</span>
+                </span>
+                <input class="cover-input" type="file" accept="image/*">
+            </label>
+
+            <input class="book-title-input" type="text"
+                   placeholder="책 제목을 입력하세요">
+
+            <input class="book-author-input" type="text"
+                   placeholder="작가 이름을 입력하세요">
+
+            <div class="star-rating" aria-label="별점 선택">
+                <button type="button" data-rating="1">★</button>
+                <button type="button" data-rating="2">★</button>
+                <button type="button" data-rating="3">★</button>
+                <button type="button" data-rating="4">★</button>
+                <button type="button" data-rating="5">★</button>
+            </div>
+
+            <textarea class="book-review-input"
+                      placeholder="책을 읽고 느낀 점을 기록해 보세요."></textarea>
+
+        </article>
+
+
+        <!-- 책 기록 3 -->
+        <article class="book-card" data-book-card="3">
+
+            <label class="cover-upload">
+                <img class="cover-preview" alt="책 표지 미리보기">
+                <span class="cover-placeholder">
+                    <span class="cover-icon">＋</span>
+                    <span>책 표지 추가하기</span>
+                </span>
+                <input class="cover-input" type="file" accept="image/*">
+            </label>
+
+            <input class="book-title-input" type="text"
+                   placeholder="책 제목을 입력하세요">
+
+            <input class="book-author-input" type="text"
+                   placeholder="작가 이름을 입력하세요">
+
+            <div class="star-rating" aria-label="별점 선택">
+                <button type="button" data-rating="1">★</button>
+                <button type="button" data-rating="2">★</button>
+                <button type="button" data-rating="3">★</button>
+                <button type="button" data-rating="4">★</button>
+                <button type="button" data-rating="5">★</button>
+            </div>
+
+            <textarea class="book-review-input"
+                      placeholder="책을 읽고 느낀 점을 기록해 보세요."></textarea>
+
+        </article>
+
+    </div>
+</section>
 
 
         <!-- 독서 일지 화면 -->
@@ -208,19 +280,156 @@
 
 
     <!-- 화면 전환 기능 -->
-    <script>
-        function showScreen(screenId) {
-            const screens = document.querySelectorAll(".screen");
+    
+/* =================================
+   화면 전환 기능
+================================= */
 
-            screens.forEach(function(screen) {
-                screen.classList.remove("active");
-            });
+function showScreen(screenId) {
+    const screens = document.querySelectorAll(".screen");
 
-            document.getElementById(screenId).classList.add("active");
+    screens.forEach(function(screen) {
+        screen.classList.remove("active");
+    });
 
-            window.scrollTo(0, 0);
+    document.getElementById(screenId).classList.add("active");
+
+    window.scrollTo(0, 0);
+}
+
+
+/* =================================
+   책방 기록 저장 기능
+================================= */
+
+const STORAGE_KEY = "myBookshopRecords";
+
+// 기록 저장
+function saveBook(card) {
+    const cardId = card.dataset.bookCard;
+
+    const record = {
+        title: card.querySelector(".book-title-input").value,
+        author: card.querySelector(".book-author-input").value,
+        review: card.querySelector(".book-review-input").value,
+        rating: Number(card.dataset.rating || 0),
+        image: card.querySelector(".cover-preview").src || ""
+    };
+
+    const records = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) || "{}"
+    );
+
+    records[cardId] = record;
+
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    } catch (error) {
+        alert("저장 공간이 부족합니다. 사진 크기를 줄여 다시 등록해 주세요.");
+    }
+}
+
+
+// 저장된 기록 불러오기
+function loadBooks() {
+    const records = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) || "{}"
+    );
+
+    document.querySelectorAll("[data-book-card]").forEach(function(card) {
+        const record = records[card.dataset.bookCard];
+
+        if (!record) return;
+
+        card.querySelector(".book-title-input").value = record.title || "";
+        card.querySelector(".book-author-input").value = record.author || "";
+        card.querySelector(".book-review-input").value = record.review || "";
+
+        if (record.image) {
+            const preview = card.querySelector(".cover-preview");
+            preview.src = record.image;
+            preview.style.display = "block";
+            card.querySelector(".cover-placeholder").style.display = "none";
         }
-    </script>
+
+        setRating(card, record.rating || 0);
+    });
+}
+
+
+// 별점 표시
+function setRating(card, rating) {
+    card.dataset.rating = rating;
+
+    const stars = card.querySelectorAll(".star-rating button");
+
+    stars.forEach(function(star) {
+        const value = Number(star.dataset.rating);
+
+        star.classList.toggle("selected", value <= rating);
+    });
+}
+
+
+// 각 책 카드에 기능 연결
+document.querySelectorAll("[data-book-card]").forEach(function(card) {
+
+    // 제목, 작가, 느낀 점 입력 시 자동 저장
+    card.querySelectorAll(
+        ".book-title-input, .book-author-input, .book-review-input"
+    ).forEach(function(input) {
+        input.addEventListener("input", function() {
+            saveBook(card);
+        });
+    });
+
+
+    // 사진 선택 및 미리보기
+    const fileInput = card.querySelector(".cover-input");
+
+    fileInput.addEventListener("change", function(event) {
+        const file = event.target.files[0];
+
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+            alert("이미지 파일을 선택해 주세요.");
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+            const preview = card.querySelector(".cover-preview");
+
+            preview.src = e.target.result;
+            preview.style.display = "block";
+
+            card.querySelector(".cover-placeholder").style.display = "none";
+
+            saveBook(card);
+        };
+
+        reader.readAsDataURL(file);
+    });
+
+
+    // 별점 클릭
+    card.querySelectorAll(".star-rating button").forEach(function(star) {
+        star.addEventListener("click", function() {
+            const rating = Number(star.dataset.rating);
+
+            setRating(card, rating);
+            saveBook(card);
+        });
+    });
+
+});
+
+
+// 페이지를 열 때 저장된 기록 불러오기
+loadBooks();
+
 
 </body>
 </html>

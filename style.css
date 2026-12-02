@@ -407,3 +407,167 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* =================================
+   10. 책방 - 독서 기록 카드
+================================= */
+
+/* 책 기록 카드 */
+.book-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+
+    padding: 22px;
+
+    background-color: #F4EBDD;
+    border: 1px solid #D8C4A5;
+    border-radius: 10px;
+
+    box-shadow: 0 5px 15px rgba(48, 35, 30, 0.10);
+}
+
+/* 책 표지 업로드 영역 */
+.cover-upload {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: 260px;
+
+    overflow: hidden;
+    background-color: #E9D9BD;
+    border: 1px dashed #A47B4E;
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+/* 사진 미리보기 */
+.cover-preview {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background-color: #E9D9BD;
+}
+
+/* 사진이 없을 때 안내 문구 */
+.cover-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    color: #76543C;
+    font-size: 14px;
+}
+
+.cover-icon {
+    font-size: 35px;
+    color: #A47B4E;
+}
+
+/* 실제 파일 선택 버튼 숨기기 */
+.cover-input {
+    display: none;
+}
+
+/* 책 제목과 작가 입력 */
+.book-title-input,
+.book-author-input {
+    width: 100%;
+    padding: 11px;
+
+    color: #49362B;
+    background-color: #FFFCF5;
+
+    border: 1px solid #D8C4A5;
+    border-radius: 5px;
+
+    font-family: inherit;
+    text-align: center;
+}
+
+.book-title-input {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.book-author-input {
+    font-size: 14px;
+}
+
+/* 입력칸 클릭 시 */
+.book-title-input:focus,
+.book-author-input:focus,
+.book-review-input:focus {
+    outline: 2px solid #C39A62;
+    border-color: #A47B4E;
+}
+
+/* 별점 */
+.star-rating {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.star-rating button {
+    padding: 2px;
+
+    color: #CFC3B0;
+    background: transparent;
+    border: none;
+
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.star-rating button.selected {
+    color: #C39A62;
+}
+
+/* 느낀 점 입력 */
+.book-review-input {
+    width: 100%;
+    min-height: 130px;
+    padding: 13px;
+
+    color: #49362B;
+    background-color: #FFFCF5;
+
+    border: 1px solid #D8C4A5;
+    border-radius: 5px;
+
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.7;
+
+    resize: vertical;
+}
+
+.book-review-input::placeholder,
+.book-title-input::placeholder,
+.book-author-input::placeholder {
+    color: #A99A88;
+}
+
+/* 모바일 책 기록 */
+@media (max-width: 600px) {
+    .book-card {
+        padding: 16px;
+    }
+
+    .cover-upload {
+        height: 230px;
+    }
+
+    .book-title-input {
+        font-size: 17px;
+    }
+}
