@@ -285,6 +285,37 @@ footer {
 }
 
 
+/* 책 추가 버튼 */
+.add-book-btn {
+    display: block;
+    margin: 35px auto 10px;
+    padding: 14px 35px;
+
+    color: #F4EBDD;
+    background-color: #49362B;
+
+    border: 1px solid #30231E;
+    border-radius: 6px;
+
+    font-family: "Gowun Batang", serif;
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.add-book-btn:hover {
+    background-color: #76543C;
+    transform: translateY(-3px);
+}
+
+.add-book-btn:active {
+    transform: translateY(1px);
+}
+
+
 /* =================================
 9. 책 표지 업로드
 ================================= */

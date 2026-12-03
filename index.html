@@ -159,8 +159,14 @@
 
                 </article>
 
-            </div>
-        </section>
+                        </div> <!-- book-grid 끝 -->
+
+            <!-- 책 추가 버튼 -->
+            <button type="button" id="addBookBtn" class="add-book-btn">
+                ＋ 책 추가하기
+            </button>
+
+        </section><!-- bookshelf 끝-->
 
 
         <!-- 독서 일지 화면 -->
@@ -418,7 +424,26 @@
             } catch (error) {
                 records = {};
             }
+    // 저장된 기록 중 HTML에 없는 카드가 있으면 다시 생성
+    const bookGrid = document.querySelector(".book-grid");
 
+    Object.keys(records).forEach(function(id) {
+
+        const alreadyExists = document.querySelector(
+            '[data-book-card="' + id + '"]'
+        );
+
+        if (alreadyExists) return;
+
+        const newCard = document.querySelector("[data-book-card]").cloneNode(true);
+
+        newCard.dataset.bookCard = id;
+        newCard.dataset.rating = 0;
+
+        bookGrid.appendChild(newCard);
+
+        setupBookCard(newCard);
+    });
             document.querySelectorAll("[data-book-card]").forEach(function(card) {
                 const record = records[card.dataset.bookCard];
 
