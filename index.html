@@ -838,9 +838,13 @@
             resetJournalForm();
         });
 
-        /* 버킷리스트 저장, 렌더링 및 책방 카드 이동 */
+        /* 버킷리스트 저장, 완료 상태 유지 및 책방 카드 이동 */
         const WISHLIST_KEY = "myBookshopWishlist";
-        let wishlistItems = JSON.parse(localStorage.getItem(WISHLIST_KEY) || "[]");
+        let wishlistItems = JSON.parse(localStorage.getItem(WISHLIST_KEY) || "[]").map(function(item) {
+            return Object.assign({}, item, {
+                completed: Boolean(item.completed)
+            });
+        });
 
         function saveWishlist() {
             localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlistItems));
@@ -855,15 +859,26 @@
             }
 
             listEl.innerHTML = wishlistItems.map(function(item) {
+                const isDone = Boolean(item.completed);
                 return `
-                    <article class="entry-card">
+                    <article class="entry-card ${isDone ? "completed" : ""}">
                         <div class="entry-card-body">
-                            <h3 class="entry-card-title">${escapeHtml(item.title)}</h3>
+                            <h3 class="entry-card-title">
+                                ${escapeHtml(item.title)}
+                                ${isDone ? '<span class="done-badge">완료됨 ✓</span>' : ""}
+                            </h3>
                             <div class="entry-card-meta">작가: ${escapeHtml(item.author)}</div>
                             ${item.memo ? `<p class="entry-text">${escapeHtml(item.memo)}</p>` : ""}
                         </div>
                         <div class="entry-actions">
-                            <button type="button" class="move-btn" onclick="moveWishlistToBookshelf(${item.id})">책방으로 이동</button>
+                            <button
+                                type="button"
+                                class="move-btn ${isDone ? "done" : ""}"
+                                onclick="moveWishlistToBookshelf(${item.id})"
+                                ${isDone ? "disabled" : ""}
+                            >
+                                ${isDone ? "책방 추가 완료" : "책방으로 이동"}
+                            </button>
                             <button type="button" class="delete-btn" onclick="deleteWishlist(${item.id})">삭제</button>
                         </div>
                     </article>
@@ -900,7 +915,13 @@
                 saveBook(targetCard);
             }
 
-            deleteWishlist(id);
+            wishlistItems = wishlistItems.map(function(item) {
+                if (item.id !== id) return item;
+                return Object.assign({}, item, { completed: true });
+            });
+
+            saveWishlist();
+            renderWishlist();
             showScreen("bookshelf");
         }
 
@@ -911,7 +932,8 @@
                 id: Date.now(),
                 title: document.getElementById("wish-title").value.trim(),
                 author: document.getElementById("wish-author").value.trim(),
-                memo: document.getElementById("wish-memo").value.trim()
+                memo: document.getElementById("wish-memo").value.trim(),
+                completed: false
             });
 
             saveWishlist();

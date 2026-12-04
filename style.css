@@ -903,6 +903,45 @@ footer {
     color: #30231E;
 }
 
+.entry-card.completed {
+    background-color: #EFE5D3;
+    border-color: #C39A62;
+}
+
+.entry-card.completed .entry-card-title {
+    color: #766354;
+    text-decoration: line-through;
+    text-decoration-color: #A47B4E;
+}
+
+.done-badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background-color: #C39A62;
+    color: #30231E;
+    font-family: "Noto Serif KR", serif;
+    font-size: 11px;
+    font-weight: bold;
+    text-decoration: none;
+    vertical-align: middle;
+}
+
+.move-btn.done,
+.move-btn:disabled {
+    background-color: #D8C4A5;
+    color: #766354;
+    border-color: #C3B093;
+    cursor: default;
+}
+
+.move-btn.done:hover,
+.move-btn:disabled:hover {
+    background-color: #D8C4A5;
+    color: #766354;
+}
+
 .delete-btn {
     color: #7A2E26;
     background-color: #FFFCF5;
