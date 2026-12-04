@@ -910,8 +910,6 @@ footer {
 
 .entry-card.completed .entry-card-title {
     color: #766354;
-    text-decoration: line-through;
-    text-decoration-color: #A47B4E;
 }
 
 .done-badge {
