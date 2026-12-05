@@ -259,15 +259,22 @@ footer {
 
 .recommend-card img {
     display: block;
-    width: 150px;
-    height: 210px;
+    width: 165px;
+    height: 230px;
     margin: 20px auto;
     object-fit: cover;
 }
 
 .recommend-card p {
     color: #766354;
-    line-height: 1.7;
+    line-height: 1.8;
+}
+
+.recommend-card .book-description {
+    min-height: 150px;
+    margin: 15px 0;
+    text-align: left;
+    word-break: keep-all;
 }
 
 .recommend-card a {
