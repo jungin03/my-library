@@ -67,6 +67,8 @@
                 <!-- 책 기록 1 -->
                 <article class="book-card" data-book-card="1">
 
+                    <button type="button" class="book-delete-btn" aria-label="이 책 기록 삭제">×</button>
+
                     <label class="cover-upload">
                         <img class="cover-preview" alt="책 표지 미리보기">
                         <span class="cover-placeholder">
@@ -411,6 +413,47 @@
 
         /* 책 카드 생성 및 기능 연결 */
         function setupBookCard(card) {
+            // 해당 책 카드만 삭제하고 저장된 기록에서도 제거
+            const deleteButton = card.querySelector(".book-delete-btn");
+            deleteButton.addEventListener("click", function() {
+                const title = card.querySelector(".book-title-input").value.trim();
+                const message = title
+                    ? '「' + title + '」 기록을 삭제할까요?'
+                    : "이 책 기록을 삭제할까요?";
+
+                if (!confirm(message)) return;
+
+                try {
+                    const records = JSON.parse(
+                        localStorage.getItem(STORAGE_KEY) || "{}"
+                    );
+                    delete records[card.dataset.bookCard];
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+                } catch (error) {
+                    alert("책 기록을 삭제하는 중 문제가 발생했습니다.");
+                    return;
+                }
+
+                const allCards = Array.from(
+                    document.querySelectorAll("[data-book-card]")
+                );
+                let replacementCard = null;
+
+                // 마지막 카드까지 삭제해도 새 책을 추가할 수 있도록 빈 카드 하나 유지
+                if (allCards.length === 1) {
+                    const nextId = allCards.reduce(function(max, item) {
+                        return Math.max(max, Number(item.dataset.bookCard) || 0);
+                    }, 0) + 1;
+                    replacementCard = createBookCard(nextId);
+                }
+
+                card.remove();
+
+                if (replacementCard) {
+                    document.querySelector(".book-grid").appendChild(replacementCard);
+                }
+            });
+
             // 제목, 작가, 감상 내용 자동 저장
             card.querySelectorAll(
                 ".book-title-input, .book-author-input, .book-review-input"

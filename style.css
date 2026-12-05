@@ -1,4 +1,5 @@
 
+
 /* =================================
 1. 기본 설정
 ================================= */
@@ -761,4 +762,36 @@ footer {
         width: 100%;
         justify-content: flex-end;
     }
+}
+
+
+/* 책 카드별 작은 삭제 버튼 */
+.book-card {
+    position: relative;
+}
+
+.book-delete-btn {
+    position: absolute;
+    top: 8px;
+    right: 9px;
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8A7565;
+    background: #E9D9BD;
+    border: 1px solid #D8C4A5;
+    border-radius: 50%;
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.book-delete-btn:hover {
+    color: #F4EBDD;
+    background: #8B5143;
+    border-color: #8B5143;
 }
