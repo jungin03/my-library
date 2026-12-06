@@ -1,4 +1,5 @@
 
+
 /* =================================
 1. 기본 설정
 ================================= */
@@ -100,7 +101,10 @@ footer {
     padding: 15px;
 }
 
+
+
 .book-button {
+
     width: 100%;
     min-height: 210px;
     padding: 25px 20px;
@@ -114,9 +118,15 @@ footer {
     color: #F4EBDD;
 
     background: linear-gradient(
-        135deg,
-        #49362B,
-        #76543C
+
+        90deg,
+        #30231E 0%,
+        #49362B 9%,
+        #76543C 12%,
+        #76543C 88%,
+        #49362B 92%,
+        #30231E 100%
+
     );
 
     border: 2px solid #30231E;
@@ -135,15 +145,26 @@ footer {
 
 /* 책 제목 */
 .book-button span {
+
+    position: relative;
+    z-index: 1;
+
     font-family: "Gowun Batang", serif;
     font-size: 26px;
     font-weight: bold;
     letter-spacing: 2px;
+
+
     text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.35);
 }
 
 /* 영어 부제목 */
 .book-button small {
+
+    position: relative;
+    z-index: 1;
+
+
     color: #E5C99D;
     font-family: Georgia, serif;
     font-size: 13px;
@@ -220,8 +241,30 @@ footer {
     background-color: #F4EBDD;
     border: 1px solid #D8C4A5;
     border-radius: 10px;
-
     box-shadow: 0 5px 15px rgba(48, 35, 30, 0.10);
+}
+
+.book-cover {
+    height: 220px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #F4EBDD;
+    background-color: #76543C;
+
+    font-family: Georgia, serif;
+    letter-spacing: 3px;
+}
+
+.book-card h3 {
+    margin-bottom: 5px;
+}
+
+.rating {
+    color: #C39A62;
+
 }
 
 
@@ -259,14 +302,18 @@ footer {
 
 .recommend-card img {
     display: block;
-    width: 165px;
-    height: 230px;
+
+    width: 150px;
+    height: 210px;
+
+
     margin: 20px auto;
     object-fit: cover;
 }
 
 .recommend-card p {
     color: #766354;
+
     line-height: 1.8;
 }
 
@@ -275,6 +322,7 @@ footer {
     margin: 15px 0;
     text-align: left;
     word-break: keep-all;
+
 }
 
 .recommend-card a {
@@ -292,6 +340,56 @@ footer {
 }
 
 
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    .screen {
+        padding: 40px 6%;
+    }
+
+    .welcome h2 {
+        font-size: 24px;
+    }
+
+    .menu-container {
+        gap: 25px 18px;
+        padding: 8px;
+    }
+
+    .book-button {
+        min-height: 155px;
+        padding: 20px 10px;
+    }
+
+    .book-button::after {
+        left: 10px;
+        width: 6px;
+    }
+
+    .book-button span {
+        font-size: 19px;
+        letter-spacing: 1px;
+    }
+
+    .book-button small {
+        font-size: 9px;
+        letter-spacing: 0.5px;
+    }
+
+    .book-grid,
+    .recommend-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =================================
+10. 책방 - 독서 기록 카드
+=======
 /* 책 추가 버튼 */
 .add-book-btn {
     display: block;
@@ -330,6 +428,8 @@ footer {
 .cover-upload {
     position: relative;
 
+
+
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -339,6 +439,7 @@ footer {
     height: 260px;
 
     overflow: hidden;
+
 
     background-color: #E9D9BD;
     border: 1px dashed #A47B4E;
@@ -378,6 +479,7 @@ footer {
 /* =================================
 10. 책 제목과 작가 입력
 ================================= */
+
 
 .book-title-input,
 .book-author-input {
@@ -422,7 +524,9 @@ footer {
 }
 
 .star-rating button {
+
     display: inline-block;
+
     padding: 2px;
 
     color: #CFC3B0;
@@ -430,6 +534,7 @@ footer {
     border: none;
 
     font-size: 27px;
+
     line-height: 1;
     cursor: pointer;
 
@@ -438,9 +543,11 @@ footer {
 }
 
 /* 별 전체 색칠 */
+
 .star-rating button.selected {
     color: #C39A62;
 }
+
 
 /* 별 절반 색칠 */
 .star-rating button.half {
@@ -486,18 +593,211 @@ footer {
 }
 
 
+@media (max-width: 600px) {
+    .book-card {
+        padding: 16px;
+    }
+
+    .cover-upload {
+        height: 230px;
+    }
+
+    .book-title-input {
+        font-size: 17px;
+    }
+}
+
+
 /* =================================
-13. 독서 일지 & 버킷리스트
+11. 독서 일지(달력) & 버킷리스트
 ================================= */
+
+/* 달력 박스 */
+.calendar-wrapper {
+    max-width: 680px;
+    margin: 35px auto 24px;
+    padding: 22px;
+    background-color: #F4EBDD;
+    border: 1px solid #D8C4A5;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(48, 35, 30, 0.10);
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #D8C4A5;
+}
+
+.calendar-header h3 {
+    margin: 0;
+    color: #30231E;
+    font-family: "Gowun Batang", serif;
+    font-size: 22px;
+}
+
+.cal-right-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cal-nav-btn,
+.cal-today-btn {
+    padding: 6px 12px;
+    color: #F4EBDD;
+    background-color: #49362B;
+    border: none;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.cal-nav-btn:hover,
+.cal-today-btn:hover {
+    background-color: #76543C;
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #76543C;
+}
+
+.calendar-weekdays .sun {
+    color: #9E3B33;
+}
+
+.calendar-weekdays .sat {
+    color: #3B5B7A;
+}
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.calendar-day {
+    min-height: 68px;
+    padding: 8px 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #FFFCF5;
+    color: #49362B;
+    border: 1px solid #D8C4A5;
+    border-radius: 6px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.calendar-day.empty {
+    background-color: transparent;
+    border: none;
+    cursor: default;
+}
+
+.calendar-day:not(.empty):hover {
+    background-color: #EFE2CC;
+    border-color: #A47B4E;
+}
+
+.calendar-day.sun .day-number {
+    color: #9E3B33;
+}
+
+.calendar-day.sat .day-number {
+    color: #3B5B7A;
+}
+
+.day-number {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* 오늘 날짜 표시 */
+.calendar-day.today {
+    border: 2px solid #A47B4E;
+}
+
+/* 일지가 기록된 날짜 표시 */
+.calendar-day.has-entry {
+    background-color: #F7EBD2;
+}
+
+.day-badge {
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    background-color: #C39A62;
+    color: #30231E;
+    font-weight: bold;
+}
+
+.day-badge-placeholder {
+    height: 18px;
+}
+
+/* 선택된 날짜 강조 */
+.calendar-day.selected {
+    background-color: #49362B;
+    color: #F4EBDD;
+    border-color: #30231E;
+    box-shadow: 0 3px 8px rgba(48, 35, 30, 0.25);
+}
+
+.calendar-day.selected .day-number {
+    color: #F4EBDD;
+}
+
+/* 선택 날짜 배너 & 제목 */
+.selected-date-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background-color: #E9D9BD;
+    border-left: 4px solid #C39A62;
+    border-radius: 5px;
+    font-size: 14px;
+    color: #30231E;
+}
+
+.selected-journal-header {
+    max-width: 680px;
+    margin: 28px auto 12px;
+    text-align: left;
+}
+
+.selected-journal-header h3 {
+    margin: 0;
+    color: #30231E;
+    font-family: "Gowun Batang", serif;
+    font-size: 20px;
+}
+
+/* 입력 폼 공통 */
 
 .entry-form {
     display: flex;
     flex-direction: column;
     gap: 14px;
-    max-width: 660px;
-    margin: 35px auto 32px;
-    padding: 24px;
 
+    max-width: 680px;
+    margin: 24px auto 28px;
+    padding: 24px;
     background-color: #F4EBDD;
     border: 1px solid #D8C4A5;
     border-radius: 10px;
@@ -510,19 +810,21 @@ footer {
     display: block;
     margin-bottom: 6px;
 
+
+
     color: #49362B;
     font-size: 14px;
     font-weight: bold;
 }
 
 .entry-form input,
+
+.entry-form select,
 .entry-form textarea {
     width: 100%;
     padding: 11px 13px;
-
     color: #49362B;
     background-color: #FFFCF5;
-
     border: 1px solid #D8C4A5;
     border-radius: 5px;
 
@@ -537,6 +839,9 @@ footer {
 }
 
 .entry-form input:focus,
+
+.entry-form select:focus,
+
 .entry-form textarea:focus {
     outline: 2px solid #C39A62;
     border-color: #A47B4E;
@@ -552,10 +857,8 @@ footer {
 
     color: #F4EBDD;
     background-color: #49362B;
-
     border: none;
     border-radius: 5px;
-
     font-family: "Gowun Batang", serif;
     font-size: 15px;
     font-weight: bold;
@@ -569,16 +872,59 @@ footer {
 }
 
 
-/* =================================
-14. 저장된 기록 목록
-================================= */
+.form-button-group {
+    display: flex;
+    gap: 10px;
+}
+
+.form-button-group .primary-action-btn {
+    flex: 1;
+}
+
+.secondary-action-btn {
+    padding: 12px 16px;
+    color: #49362B;
+    background-color: #E9D9BD;
+    border: 1px solid #C39A62;
+    border-radius: 5px;
+    font-family: "Gowun Batang", serif;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.secondary-action-btn:hover {
+    background-color: #DFC9A4;
+}
+
+.entry-card.editing {
+    border: 2px solid #A47B4E;
+    background-color: #FFFCF5;
+}
+
+.edit-btn {
+    padding: 7px 11px;
+    color: #49362B;
+    background-color: #FFFCF5;
+    border: 1px solid #C39A62;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.edit-btn:hover {
+    background-color: #EFE2CC;
+}
+
 
 .entry-list {
     display: flex;
     flex-direction: column;
     gap: 14px;
 
-    max-width: 660px;
+    max-width: 680px;
     margin: 0 auto;
 
     text-align: left;
@@ -590,7 +936,6 @@ footer {
     background-color: #F4EBDD;
     border: 1px solid #D8C4A5;
     border-radius: 10px;
-
     box-shadow: 0 4px 12px rgba(48, 35, 30, 0.08);
 
     display: flex;
@@ -606,6 +951,8 @@ footer {
 
 .entry-card-title {
     margin: 0 0 6px;
+
+
 
     color: #30231E;
     font-family: "Gowun Batang", serif;
@@ -635,8 +982,21 @@ footer {
     color: #49362B;
     font-size: 14px;
     line-height: 1.7;
-
     white-space: pre-wrap;
+}
+
+.entry-section {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed #D8C4A5;
+}
+
+.entry-section-label {
+    margin-bottom: 4px;
+    color: #76543C;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
 }
 
 .entry-actions {
@@ -668,6 +1028,44 @@ footer {
     color: #30231E;
 }
 
+
+.entry-card.completed {
+    background-color: #EFE5D3;
+    border-color: #C39A62;
+}
+
+.entry-card.completed .entry-card-title {
+    color: #766354;
+}
+
+.done-badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background-color: #C39A62;
+    color: #30231E;
+    font-family: "Noto Serif KR", serif;
+    font-size: 11px;
+    font-weight: bold;
+    text-decoration: none;
+    vertical-align: middle;
+}
+
+.move-btn.done,
+.move-btn:disabled {
+    background-color: #D8C4A5;
+    color: #766354;
+    border-color: #C3B093;
+    cursor: default;
+}
+
+.move-btn.done:hover,
+.move-btn:disabled:hover {
+    background-color: #D8C4A5;
+    color: #766354;
+}
+
 .delete-btn {
     color: #7A2E26;
     background-color: #FFFCF5;
@@ -683,13 +1081,13 @@ footer {
 
     color: #766354;
     background-color: #F4EBDD;
-
     border: 1px dashed #A47B4E;
     border-radius: 10px;
 
     text-align: center;
     font-size: 14px;
 }
+
 
 
 /* =================================
@@ -745,6 +1143,7 @@ footer {
 
     .book-title-input {
         font-size: 17px;
+
     }
 
     .entry-form {
@@ -761,6 +1160,7 @@ footer {
         width: 100%;
         justify-content: flex-end;
     }
+
 }
 
 
@@ -794,3 +1194,4 @@ footer {
     background: #8B5143;
     border-color: #8B5143;
 }
+
