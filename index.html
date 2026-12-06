@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -66,6 +65,8 @@
 
                 <!-- 책 기록 1 -->
                 <article class="book-card" data-book-card="1">
+
+                    <button type="button" class="book-delete-btn" aria-label="이 책 기록 삭제">×</button>
 
                     <label class="cover-upload">
                         <img class="cover-preview" alt="책 표지 미리보기">
@@ -159,8 +160,14 @@
 
                 </article>
 
-            </div>
-        </section>
+                        </div> <!-- book-grid 끝 -->
+
+            <!-- 책 추가 버튼 -->
+            <button type="button" id="addBookBtn" class="add-book-btn">
+                ＋ 책 추가하기
+            </button>
+
+        </section><!-- bookshelf 끝-->
 
 
         <!-- 독서 일지 화면 -->
@@ -264,9 +271,8 @@
                     <img src="images/namiya.jpg" alt="나미야 잡화점의 기적 표지">
                     <h4>나미야 잡화점의 기적</h4>
                     <p class="book-author">히가시노 게이고</p>
-                    <p>
-                        편지를 통해 사람들의 고민과 인생을
-                        따뜻하게 풀어내는 감동적인 소설.
+                    <p class="book-description">
+                        오래된 잡화점에 도착한 편지 한 통을 통해 과거와 현재의 사람들이 서로 고민을 나누고 인생의 답을 찾아가는 이야기입니다. 타인의 고민에 귀 기울이는 과정에서 따뜻한 위로와 감동을 전하며, 작은 선택과 진심 어린 조언이 한 사람의 삶에 어떤 변화를 가져올 수 있는지 생각하게 합니다.
                     </p>
                     <a href="https://www.yes24.com/product/goods/116586056"
                        target="_blank" rel="noopener noreferrer">
@@ -280,9 +286,8 @@
                     <img src="images/selfish-gene.jpg" alt="이기적 유전자 표지">
                     <h4>이기적 유전자</h4>
                     <p class="book-author">리처드 도킨스</p>
-                    <p>
-                        유전자 관점에서 생명체의 진화와
-                        행동을 설명하는 과학 교양서.
+                    <p class="book-description">
+                        생명체의 진화와 행동을 유전자의 관점에서 설명하는 과학 교양서입니다. 자연선택이 개체가 아닌 유전자 수준에서도 이해될 수 있다는 관점을 제시하며, 생명체의 협력과 경쟁, 이타적인 행동처럼 익숙한 현상들을 진화의 원리로 살펴봅니다. 생명과 진화에 대해 새로운 시각으로 생각해 볼 수 있도록 돕습니다.
                     </p>
                     <a href="https://www.yes24.com/product/goods/195804435"
                        target="_blank" rel="noopener noreferrer">
@@ -296,9 +301,8 @@
                     <img src="images/nudge.jpg" alt="넛지 표지">
                     <h4>넛지</h4>
                     <p class="book-author">리처드 탈러 · 캐스 선스타인</p>
-                    <p>
-                        선택 환경이 인간의 판단과 행동에
-                        미치는 영향을 설명하는 행동경제학 도서.
+                    <p class="book-description">
+                        사람들이 선택을 내리는 환경이 판단과 행동에 어떤 영향을 미치는지 행동경제학의 관점에서 설명합니다. 선택지를 제시하는 방식이나 주변 환경의 작은 변화가 사람들의 결정에 영향을 줄 수 있다는 점을 다양한 사례로 보여줍니다. 일상 속 선택을 돌아보고 더 나은 결정을 돕는 환경을 어떻게 만들 수 있을지 생각하게 하는 책입니다.
                     </p>
                     <a href="https://www.yes24.com/product/goods/110157236"
                        target="_blank" rel="noopener noreferrer">
@@ -312,9 +316,8 @@
                     <img src="images/guns-germs-steel.jpg" alt="총 균 쇠 표지">
                     <h4>총, 균, 쇠</h4>
                     <p class="book-author">재레드 다이아몬드</p>
-                    <p>
-                        환경과 지리적 조건을 통해
-                        인류 문명의 발전 과정을 살펴보는 책.
+                    <p class="book-description">
+                        세계 여러 문명의 발전 과정과 차이가 어떻게 형성되었는지를 환경과 지리적 조건을 중심으로 살펴보는 책입니다. 대륙마다 달랐던 식량 생산, 가축화, 기술과 사회의 발전 조건을 비교하며 인류 역사의 큰 흐름을 설명합니다. 문명의 차이를 개인이나 민족의 특성만으로 바라보지 않고 자연환경과 역사적 요인의 관점에서 폭넓게 이해하도록 돕습니다.
                     </p>
                     <a href="https://www.yes24.com/product/goods/118755085"
                        target="_blank" rel="noopener noreferrer">
@@ -407,45 +410,61 @@
         }
 
 
-        /* 저장된 책 기록 불러오기 */
-        function loadBooks() {
-            let records = {};
+        /* 책 카드 생성 및 기능 연결 */
+        function setupBookCard(card) {
+            // 모든 책 카드에 삭제 버튼이 있는지 확인하고, 없으면 생성
+            let deleteButton = card.querySelector(".book-delete-btn");
 
-            try {
-                records = JSON.parse(
-                    localStorage.getItem(STORAGE_KEY) || "{}"
-                );
-            } catch (error) {
-                records = {};
+            if (!deleteButton) {
+                deleteButton = document.createElement("button");
+                deleteButton.type = "button";
+                deleteButton.className = "book-delete-btn";
+                deleteButton.setAttribute("aria-label", "이 책 기록 삭제");
+                deleteButton.textContent = "×";
+                card.insertBefore(deleteButton, card.firstChild);
             }
 
-            document.querySelectorAll("[data-book-card]").forEach(function(card) {
-                const record = records[card.dataset.bookCard];
+            // 해당 책 카드만 삭제하고 저장된 기록에서도 제거
+            deleteButton.addEventListener("click", function() {
+                const title = card.querySelector(".book-title-input").value.trim();
+                const message = title
+                    ? '「' + title + '」 기록을 삭제할까요?'
+                    : "이 책 기록을 삭제할까요?";
 
-                if (!record) return;
+                if (!confirm(message)) return;
 
-                card.querySelector(".book-title-input").value = record.title || "";
-                card.querySelector(".book-author-input").value = record.author || "";
-                card.querySelector(".book-review-input").value = record.review || "";
-
-                if (record.image) {
-                    const preview = card.querySelector(".cover-preview");
-
-                    preview.src = record.image;
-                    preview.style.display = "block";
-
-                    card.querySelector(".cover-placeholder").style.display = "none";
+                try {
+                    const records = JSON.parse(
+                        localStorage.getItem(STORAGE_KEY) || "{}"
+                    );
+                    delete records[card.dataset.bookCard];
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+                } catch (error) {
+                    alert("책 기록을 삭제하는 중 문제가 발생했습니다.");
+                    return;
                 }
 
-                setRating(card, record.rating || 0);
+                const allCards = Array.from(
+                    document.querySelectorAll("[data-book-card]")
+                );
+                let replacementCard = null;
+
+                // 마지막 카드까지 삭제해도 새 책을 추가할 수 있도록 빈 카드 하나 유지
+                if (allCards.length === 1) {
+                    const nextId = allCards.reduce(function(max, item) {
+                        return Math.max(max, Number(item.dataset.bookCard) || 0);
+                    }, 0) + 1;
+                    replacementCard = createBookCard(nextId);
+                }
+
+                card.remove();
+
+                if (replacementCard) {
+                    document.querySelector(".book-grid").appendChild(replacementCard);
+                }
             });
-        }
 
-
-        /* 책 카드별 기능 연결 */
-        document.querySelectorAll("[data-book-card]").forEach(function(card) {
-
-            // 제목, 작가, 감상 자동 저장
+            // 제목, 작가, 감상 내용 자동 저장
             card.querySelectorAll(
                 ".book-title-input, .book-author-input, .book-review-input"
             ).forEach(function(input) {
@@ -454,17 +473,16 @@
                 });
             });
 
-
             // 표지 사진 업로드
             const fileInput = card.querySelector(".cover-input");
 
             fileInput.addEventListener("change", function(event) {
                 const file = event.target.files[0];
-
                 if (!file) return;
 
                 if (!file.type.startsWith("image/")) {
                     alert("이미지 파일을 선택해 주세요.");
+                    fileInput.value = "";
                     return;
                 }
 
@@ -472,26 +490,21 @@
 
                 reader.onload = function(e) {
                     const preview = card.querySelector(".cover-preview");
-
                     preview.src = e.target.result;
                     preview.style.display = "block";
-
                     card.querySelector(".cover-placeholder").style.display = "none";
-
                     saveBook(card);
                 };
 
                 reader.readAsDataURL(file);
             });
 
-
-            // 별점 선택: 별의 왼쪽은 0.5점, 오른쪽은 1점
+            // 별점 선택: 별의 왼쪽 절반을 누르면 0.5점 단위
             card.querySelectorAll(".star-rating button").forEach(function(star) {
                 star.addEventListener("click", function(event) {
                     const rect = star.getBoundingClientRect();
                     const clickPosition = event.clientX - rect.left;
                     const value = Number(star.dataset.rating);
-
                     const rating = clickPosition < rect.width / 2
                         ? value - 0.5
                         : value;
@@ -500,9 +513,90 @@
                     saveBook(card);
                 });
             });
+        }
 
+        // 새 책 카드를 만들 때 기존 카드의 구조만 복제하고 입력값은 초기화
+        function createBookCard(cardId) {
+            const template = document.querySelector("[data-book-card]");
+            const newCard = template.cloneNode(true);
+
+            newCard.dataset.bookCard = String(cardId);
+            newCard.dataset.rating = "0";
+            newCard.querySelector(".book-title-input").value = "";
+            newCard.querySelector(".book-author-input").value = "";
+            newCard.querySelector(".book-review-input").value = "";
+
+            const preview = newCard.querySelector(".cover-preview");
+            preview.removeAttribute("src");
+            preview.style.display = "none";
+            newCard.querySelector(".cover-placeholder").style.display = "flex";
+            newCard.querySelector(".cover-input").value = "";
+
+            newCard.querySelectorAll(".star-rating button").forEach(function(star) {
+                star.classList.remove("selected", "half");
+            });
+
+            setupBookCard(newCard);
+            return newCard;
+        }
+
+        /* 저장된 책 기록 불러오기 */
+        function loadBooks() {
+            let records = {};
+
+            try {
+                records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+            } catch (error) {
+                records = {};
+            }
+
+            const bookGrid = document.querySelector(".book-grid");
+
+            // 저장된 기록에만 존재하는 카드도 화면에 다시 생성
+            Object.keys(records).forEach(function(id) {
+                const exists = document.querySelector(
+                    '[data-book-card="' + id + '"]'
+                );
+
+                if (!exists) {
+                    const newCard = createBookCard(id);
+                    bookGrid.appendChild(newCard);
+                }
+            });
+
+            document.querySelectorAll("[data-book-card]").forEach(function(card) {
+                const record = records[card.dataset.bookCard];
+                if (!record) return;
+
+                card.querySelector(".book-title-input").value = record.title || "";
+                card.querySelector(".book-author-input").value = record.author || "";
+                card.querySelector(".book-review-input").value = record.review || "";
+
+                if (record.image) {
+                    const preview = card.querySelector(".cover-preview");
+                    preview.src = record.image;
+                    preview.style.display = "block";
+                    card.querySelector(".cover-placeholder").style.display = "none";
+                }
+
+                setRating(card, Number(record.rating) || 0);
+            });
+        }
+
+        // 최초 HTML에 있는 책 카드에 기능 연결
+        document.querySelectorAll("[data-book-card]").forEach(setupBookCard);
+
+        // 책 추가 버튼
+        document.getElementById("addBookBtn").addEventListener("click", function() {
+            const cards = Array.from(document.querySelectorAll("[data-book-card]"));
+            const maxId = cards.reduce(function(max, card) {
+                return Math.max(max, Number(card.dataset.bookCard) || 0);
+            }, 0);
+
+            const newCard = createBookCard(maxId + 1);
+            document.querySelector(".book-grid").appendChild(newCard);
+            newCard.scrollIntoView({ behavior: "smooth", block: "center" });
         });
-
 
         /* 독서 일지 저장 및 렌더링 */
         const JOURNAL_KEY = "myBookshopJournal";
@@ -653,24 +747,28 @@
                 return !card.querySelector(".book-title-input").value.trim();
             });
 
-            const targetCard = emptyCard || cards[0];
+            // 빈 카드가 없다면 새 카드를 만들어 기존 기록을 덮어쓰지 않음
+            const targetCard = emptyCard || createBookCard(
+                cards.reduce(function(max, card) {
+                    return Math.max(max, Number(card.dataset.bookCard) || 0);
+                }, 0) + 1
+            );
 
-            if (targetCard) {
-                targetCard.querySelector(".book-title-input").value = target.title;
-                targetCard.querySelector(".book-author-input").value = target.author;
-
-                if (
-                    target.memo &&
-                    !targetCard.querySelector(".book-review-input").value.trim()
-                ) {
-                    targetCard.querySelector(".book-review-input").value = target.memo;
-                }
-
-                saveBook(targetCard);
+            if (!emptyCard) {
+                document.querySelector(".book-grid").appendChild(targetCard);
             }
 
+            targetCard.querySelector(".book-title-input").value = target.title;
+            targetCard.querySelector(".book-author-input").value = target.author;
+
+            if (target.memo) {
+                targetCard.querySelector(".book-review-input").value = target.memo;
+            }
+
+            saveBook(targetCard);
             deleteWishlist(id);
             showScreen("bookshelf");
+            targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
         }
 
         document.getElementById("wishlistForm").addEventListener("submit", function(e) {
